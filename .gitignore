@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+*.log
+.env*
+!.env.example
+.preview/
+dist/
+__pycache__/
+
+# Local import records contain private filesystem paths; builds do not use them.
+IMAGE-RECOVERY.md
+content/recovered-assets.json
+content/publication-sources.json
+content/import-report.json

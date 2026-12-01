@@ -1,0 +1,425 @@
+[
+  {
+    "slug": "agent-harness-engineering",
+    "file": "posts/agent-harness-engineering.md",
+    "publishedAt": "2026-03-26",
+    "tags": [
+      "Agent Engineering",
+      "Harness"
+    ],
+    "sourceFile": "AI Agent 工程化实践指南：如何构建可靠的 Harness 系统.md",
+    "sourceSha256": "883e8490ab3c3d712be31ab32529ecdd724cd86485160d90997e9b767baa0707",
+    "headingLines": [
+      "Harness Engineering 是什么",
+      "Harness 的四个维度",
+      "多 Agent 系统",
+      "评估与迭代",
+      "为什么是现在"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/agent-harness-engineering.md",
+        "sourceSha256": "d1be3c8360a442345165ad757376219c8997856b5c670d78883c743cd4e8e76d"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/B2AynJksOVVyZw3-EA1bfA"
+  },
+  {
+    "slug": "agentic-web-cooperation",
+    "file": "posts/agentic-web-cooperation.md",
+    "publishedAt": "2026-08-11",
+    "tags": [
+      "Multi-Agent",
+      "Agentic Web"
+    ],
+    "sourceFile": "Agent 之间凭什么合作？Multi-Agent、Agentic Web 与机器经济的早期信号.md",
+    "sourceSha256": "099b491c3a2401875a7d5a7f2a886fc7b520d653f8ddc043f661ab010918801b",
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/agentic-web-cooperation.md",
+        "sourceSha256": "b7a6239d9f8481970bd7ea52a0e06358d35f9bc5cfb6302a46acd25e1954b353"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/-MhL-Liu6Ng1LzJaw_isEA"
+  },
+  {
+    "slug": "karpathy-2025-llm-review",
+    "file": "posts/karpathy-2025-llm-review.md",
+    "publishedAt": "2026-01-04",
+    "tags": [
+      "LLM",
+      "Post-training"
+    ],
+    "sourceFile": "Andrej Karpathy 2025 LLM 回顾：训练范式和应用形态在变.md",
+    "sourceSha256": "2c8b679eedcf9110058ec31200c571a1f300320c16dacf5b70eaa72472c3e1e6",
+    "headingLines": [
+      "1. RLVR：训练目标更“硬”，推理表现更显性",
+      "2.  “锯齿状能力”：benchmark 更容易被“训练路径”影响",
+      "3. Cursor：LLM 应用层开始变厚（不再是“套个聊天框”）",
+      "4. Claude Code：agent 更接近“开发环境的一部分”",
+      "5. Vibe coding：软件生产的边际成本继续下降",
+      "6.  交互形态：从“长文本回答”走向“结构化呈现/可交互输出”"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/karpathy-2025-llm-review.md",
+        "sourceSha256": "2c8b679eedcf9110058ec31200c571a1f300320c16dacf5b70eaa72472c3e1e6"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/k7a-XibKZ6pqEmpMZC0KBw"
+  },
+  {
+    "slug": "google-io-agentic-search",
+    "file": "posts/google-io-agentic-search.md",
+    "publishedAt": "2026-05-25",
+    "tags": [
+      "Agentic Search",
+      "Product"
+    ],
+    "sourceFile": "Google IO 2026｜从 SEO、GEO 到 Agentic Search：Builders 该优化什么？.md",
+    "sourceSha256": "f834e90ce989e3278483b405abef986c7b8e34475bd119e1f111ff63e668e1c1",
+    "headingLines": [
+      "输入层：从 Query 到 Task",
+      "执行层：从单次响应到持续执行",
+      "供给层：从 Document 到 Tool Surface",
+      "交互层：从结果页到任务界面",
+      "Reference"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/google-io-agentic-search.md",
+        "sourceSha256": "b7524d64b18edd407623f90c7d5063c7f1e9560a32c2450422dcc61d22feb40e"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/NRoaAAwy2sZA3PuDB1rGrg"
+  },
+  {
+    "slug": "openclaw-device-sync",
+    "file": "posts/openclaw-device-sync.md",
+    "publishedAt": "2026-03-14",
+    "tags": [
+      "OpenClaw",
+      "Engineering"
+    ],
+    "sourceFile": "OpenClaw协作篇：MacBook 和 Mac mini，如何安全地同步数据？.md",
+    "sourceSha256": "77d4612f7224f33e274af3fc2b7e71e45c3b0a947b2dca93c5c45139c8145b43",
+    "headingLines": [
+      "方式一：GitHub 同步（常规数据）",
+      "方式二：Tailscale + 脚本（偶发数据）",
+      "一、核心设计",
+      "二、准备工作",
+      "三、Tailscale 访问策略",
+      "四、配置 SSH",
+      "五、sync 脚本设计",
+      "六、日常使用"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/openclaw-device-sync.md",
+        "sourceSha256": "61d0860c757bee9ce0c5f87a99ea35ad58b86aed8c836c6c175eafd9d2e0c667"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/T_GQ-VZ6Cpfqr0rwc73VEg"
+  },
+  {
+    "slug": "rte-engineers-product-path",
+    "file": "posts/rte-engineers-product-path.md",
+    "publishedAt": "2025-11-16",
+    "tags": [
+      "Product",
+      "RTE"
+    ],
+    "sourceFile": "RTE 大会上我看到的技术人员眼中的产品路径.md",
+    "sourceSha256": "c8c1656f0ef142e03d2173c34d79b4ffb6e6e525461e55a9e3bc2a7f5d317876",
+    "headingLines": [
+      "我从这场分享里记下的分享者的3 个洞察",
+      "延伸思考"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/rte-engineers-product-path.md",
+        "sourceSha256": "c5b49b1d9877aa3b57ad6968b798c556debac3ec43ad6bf7f15cde6f6ab6ca51"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/v4JyunxFJS0mPG-iF1Ig5g"
+  },
+  {
+    "slug": "rte-agent-infrastructure",
+    "file": "posts/rte-agent-infrastructure.md",
+    "publishedAt": "2025-11-09",
+    "tags": [
+      "Agent Infrastructure",
+      "RTE"
+    ],
+    "sourceFile": "RTE 大会带给我的 AI Agent Infra 启发.md",
+    "sourceSha256": "f84abf8483425ee9c6f9be3ea35467b9d9c95f3c2b8641d235661a539f411bb8",
+    "headingLines": [
+      "跨语言协同：用统一 Runtime，而非统一语言",
+      "模块化积木：让复杂系统具备自我演化能力",
+      "独立测试：让每个模块都能自己“活”",
+      "模板与标准化：让 Infra 成为共享资产"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/rte-agent-infrastructure.md",
+        "sourceSha256": "7d34886e7f9927ea68388bf5463733bdd31b6a95f55acbe992e89fe08f686bdc"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/qZhtbPCy1GfF4FpzclekMw"
+  },
+  {
+    "slug": "mimo-v2-flash-roadmap",
+    "file": "posts/mimo-v2-flash-roadmap.md",
+    "publishedAt": "2025-12-23",
+    "tags": [
+      "LLM",
+      "AI Systems"
+    ],
+    "sourceFile": "Sota 之外：MiMo-V2-Flash 只是小米实现AGI Roadmap 的 Step 2.md",
+    "sourceSha256": "ff592327bfe81863f05ce67603fb1009f6e085925dc48ce4f0f959c7fc29d45f",
+    "headingLines": [
+      "通过MiMo-V2-Flash技术报告观察这款模型到底哪里特别？",
+      "为什么它天然指向“端云协同”的系统形态？",
+      "MiMo 为什么更“Agent 友好”",
+      "最后：AGI Step 2 的含义"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/mimo-v2-flash-roadmap.md",
+        "sourceSha256": "68e3bdaa2cd02ecad4f11fbc18cd0f940a62af267a1d33ff380633f65e9216fc"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/KqXwz9Psk3x-3T0DhcAI2g"
+  },
+  {
+    "slug": "composer-2-distributed-rl",
+    "file": "posts/composer-2-distributed-rl.md",
+    "publishedAt": "2026-06-04",
+    "tags": [
+      "Reinforcement Learning",
+      "Cursor"
+    ],
+    "sourceFile": "从 Composer 2 看 Cursor 的分布式 RL 训练：技术与产品如何共同演进.md",
+    "sourceSha256": "46be6e44e622898dcc0e2025814b6531019732853c7173cf9416a63fb4e19ab0",
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/composer-2-distributed-rl.md",
+        "sourceSha256": "ef3074ced23553fd895d3987a44c4e4d19eb16dbb979fafd97e1fb9abe425f19"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/8vWicx2Lzyl4Vnl-RhCVTA"
+  },
+  {
+    "slug": "research-scaling-to-rsi",
+    "file": "posts/research-scaling-to-rsi.md",
+    "publishedAt": "2026-09-18",
+    "tags": [
+      "AI for AI",
+      "Research Scaling"
+    ],
+    "sourceFile": "从 Research Scaling 到 RSI：AI 能否找到「神之一手」——深度解析 OpenAI 两篇文章：AI 做研究是在堆实验量，还是在重塑判断力？.md",
+    "sourceSha256": "cde94a4d397f37c0c1fabcd5569a192bf0f2679917ce38e15cd3450412299e5e",
+    "headingLines": [
+      "从 Scaling Intelligence 到 Scaling Research",
+      "AI 最先改变的，是 research 的并发量",
+      "「神之一手」不只是多搜索了一万条路径",
+      "一个 researcher 想了十分钟，可能实际上想了十年",
+      "Scientific Literature、Research Trajectory 和 Research Prior，不是一回事",
+      "Memory 不等于 Experience,Experience 也不等于 Judgment",
+      "Research Scaling 的三层",
+      "所以，Research Scaling Law 来了吗？"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/research-scaling-to-rsi.md",
+        "sourceSha256": "cde94a4d397f37c0c1fabcd5569a192bf0f2679917ce38e15cd3450412299e5e"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/ooY1dkA_w3xtUVyw6S4Yww"
+  },
+  {
+    "slug": "ai-personalization-bubble",
+    "file": "posts/ai-personalization-bubble.md",
+    "publishedAt": "2025-11-19",
+    "tags": [
+      "AI",
+      "Personalization"
+    ],
+    "sourceFile": "你的AI让你作茧自缚了吗？.md",
+    "sourceSha256": "ac06f7ed34379c426c891881f4049263adf25b1dce575529a1926b6ec92ff8e3",
+    "headingLines": [
+      "“更懂你”的双刃剑",
+      "外部世界的“扰动”",
+      "也要做清醒的用户"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/ai-personalization-bubble.md",
+        "sourceSha256": "78fa460e61f5a6fe87b39849a82d84b32800e9b5b404dab1ee9041e6bbac75e1"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/jEj_rsv6qsndwmxbth3tuw"
+  },
+  {
+    "slug": "agent-payments-architecture",
+    "file": "posts/agent-payments-architecture.md",
+    "publishedAt": "2026-04-10",
+    "tags": [
+      "Agent Payments",
+      "Architecture"
+    ],
+    "sourceFile": "当 AI 拥有自己的钱包：Agent 驱动支付的底层架构与产业博弈.md",
+    "sourceSha256": "b54e33505d8ad6f95d5821844714aad108297bbf3ef7f3bd8a3fcb4295b0fc64",
+    "headingLines": [
+      "架构一：卡组织式架构（可信代理结账）",
+      "架构二：网络原生微支付架构（协议层支付）",
+      "架构三：资金边界前置（可编程货币 / 子钱包架构）",
+      "架构四：治理边界前置（授权代理层架构）",
+      "挑战一：隐私、可审计、性能，天然互相拉扯",
+      "挑战二：机器速度下的 AML 与制裁筛查",
+      "挑战三：系统性风险和策略同质化",
+      "短期：先从受控授权、低争议场景起量",
+      "中期：面向人的代理消费支付，与面向机器的能力交易支付，会沿着两类不同需求继续演进",
+      "长期：在机器购买机器能力的场景里，支付会越来越像协议层能力"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/agent-payments-architecture.md",
+        "sourceSha256": "dcd75df7a0c2c70ccc12cfb78cda95c255da0978bd683e041730606b23c1e07c"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzE5MTU5MjcwNw==&mid=2247484087&idx=1&sn=b88eb0eb2f906ac97e81cf71fe22e6e5&scene=21#wechat_redirect"
+  },
+  {
+    "slug": "web-noter-obsidian",
+    "file": "posts/web-noter-obsidian.md",
+    "publishedAt": "2026-02-26",
+    "tags": [
+      "Side Projects",
+      "Obsidian"
+    ],
+    "sourceFile": "我们做的免费沉浸式网页笔记工具大更新！Web Noter联动Obsidian，Claude CodeOpenclaw友好方式来了.md",
+    "sourceSha256": "39964be0c1e2ab5f374dd5595f25dbfa2d5fe73caa293b1277fd109b1e17367b",
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/web-noter-obsidian.md",
+        "sourceSha256": "a8a3c816a051391987bc0e74359980b34ec591681e7b1d2bcbb8e02becc907e6"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/bwqHGb9WGC6L0wL7qVicSA"
+  },
+  {
+    "slug": "google-ai-year-in-review",
+    "file": "posts/google-ai-year-in-review.md",
+    "publishedAt": "2026-08-20",
+    "tags": [
+      "Google",
+      "AI Systems"
+    ],
+    "sourceFile": "过去一年，Google 到底在做什么？.md",
+    "sourceSha256": "32c43245e58b9d2fc7ccd2a47c7b78c40e788bad2fc2a900935e22063f9b1817",
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/google-ai-year-in-review.md",
+        "sourceSha256": "5a9f2e72400cc659e2ffc93a4cc93bfe591db5dd77cae671748be874b752941c"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s/EMFGhCEYDrZsTMBT8-BuCQ"
+  },
+  {
+    "slug": "designing-for-agents",
+    "file": "posts/designing-for-agents.md",
+    "publishedAt": "2026-05-06",
+    "tags": [
+      "Agent Engineering",
+      "Product"
+    ],
+    "sourceFile": "面向Agent设计&开发？Agent 时代，产品不再只服务人，也要服务新的行动者.md",
+    "sourceSha256": "c441969708b363ceb007f7129bcb1cbca4f6bebafcb495ab8a6850b70f34b5b2",
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/designing-for-agents.md",
+        "sourceSha256": "f420c7d59409a674de0fd9a136941b76e282844bcfd6307cde6e49fe4fc092c0"
+      }
+    },
+    "sourcePlatform": "wechat",
+    "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzE5MTU5MjcwNw==&mid=2247484110&idx=1&sn=2e67fe3f8527fd2865dbdaca8c2e04f6&scene=21#wechat_redirect"
+  },
+  {
+    "slug": "clawnoter-obsidian-skill",
+    "file": "posts/clawnoter-obsidian-skill.md",
+    "publishedAt": "2026-03-23",
+    "tags": [
+      "Side Projects",
+      "OpenClaw"
+    ],
+    "sourceFile": "🦞ClawNoter： 快速帮你抓取各种网页元数据+原文到Obsidian｜OpenClaw Skill｜支持公众号文章和 X article.md",
+    "sourceSha256": "957bbc67688425aefbd8adf95d896ae8950dd2098130b3a48c99791cec2e6579",
+    "headingLines": [
+      "安装和初始设置",
+      "后续使用",
+      "存入Obsidian的信息"
+    ],
+    "publicationDateSource": "Owner confirmation in conversation",
+    "translations": {
+      "en": {
+        "file": "posts/en/clawnoter-obsidian-skill.md",
+        "sourceSha256": "51092a54dc1ae237568ba48f9bb8a9881bf1ec5e767333332efd967bf9a996e2"
+      }
+    },
+    "sourceUrl": "https://mp.weixin.qq.com/s/KmQmv7wwND9BUEm_4ZOSag",
+    "sourcePlatform": "wechat"
+  },
+  {
+    "slug": "openclaw-mac-mini-infrastructure",
+    "file": "posts/openclaw-mac-mini-infrastructure.md",
+    "publishedAt": "2026-03-07",
+    "publicationDateSource": "Owner confirmation in conversation",
+    "tags": [
+      "OpenClaw",
+      "Infrastructure"
+    ],
+    "sourceFile": "OpenClaw 基建篇：我把 Mac mini 变成了无屏幕的小龙虾常驻主机.md",
+    "sourceSha256": "801d95b5850ccaa1b360c46bad3a485d0f60f006d5c32ac2bd465fb294ec7ddd",
+    "sourceUrl": "https://mp.weixin.qq.com/s/E_6v_iTLgUIlIElkHhq3Dg",
+    "headingLines": [
+      "你最终要达到的状态"
+    ],
+    "translations": {
+      "en": {
+        "file": "posts/en/openclaw-mac-mini-infrastructure.md",
+        "sourceSha256": "d74220157226e610f3e1b81386c40f0800cf70b7efda9bb6a76d2d639d00e5e9"
+      }
+    },
+    "sourcePlatform": "wechat"
+  }
+]

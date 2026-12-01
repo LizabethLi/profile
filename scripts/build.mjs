@@ -1,0 +1,49 @@
+import { mkdir, cp, writeFile, rm } from 'node:fs/promises';
+import { site } from '../src/content.js';
+import { zhSite } from '../src/content.zh.js';
+import { renderPage } from '../src/page.js';
+import { loadPosts } from '../src/blog/posts.js';
+import { renderArchive, renderArticle } from '../src/blog/pages.js';
+import { escape } from '../src/components/shared.js';
+
+// Load both languages first so an incomplete translation cannot replace a build.
+const [englishPosts, chinesePosts] = await Promise.all([loadPosts('en'), loadPosts('zh')]);
+const dist = new URL('../dist/', import.meta.url);
+await rm(dist, { recursive: true, force: true });
+await mkdir(new URL('styles/', dist), { recursive: true });
+await cp(new URL('../public/', import.meta.url), dist, { recursive: true });
+await cp(new URL('../src/styles/', import.meta.url), new URL('styles/', dist), { recursive: true });
+for (const name of ['interactions.js', 'blog.js', 'language.js']) await cp(new URL(`../src/${name}`, import.meta.url), new URL(name, dist));
+async function page(path, html, markdown) {
+  const directory = new URL(path.replace(/^\//, ''), dist);
+  await mkdir(directory, { recursive: true });
+  await writeFile(new URL('index.html', directory), html);
+  if (markdown !== undefined) await writeFile(new URL('source.md', directory), markdown);
+}
+for (const [base, posts] of [[site, englishPosts], [zhSite, chinesePosts]]) {
+  const content = { ...base, writing: { ...base.writing, items: posts } };
+  await page(`/${base.locale}/`, renderPage(content));
+  await page(`/${base.locale}/writing/`, renderArchive(content, posts));
+  for (const post of posts) await page(post.href, renderArticle(content, post), post.original);
+  // Keep old bookmarks usable. Without JavaScript these render complete English.
+  if (base.locale === 'en') {
+    const alias = { localeEntry: true };
+    await page('/', renderPage(content, alias));
+    await page('/writing/', renderArchive(content, posts, alias));
+    for (const post of posts) await page(`/writing/${post.slug}/`, renderArticle(content, post, alias), post.original);
+  }
+}
+const canonicalUrls = [[site, englishPosts], [zhSite, chinesePosts]].flatMap(([base, posts]) =>
+  [`/${base.locale}/`, `/${base.locale}/writing/`, ...posts.map(post => post.href)]
+    .map(path => base.origin + path));
+await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalUrls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
+await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+await writeFile(new URL('.nojekyll', dist), '');
+await writeFile(new URL('../content/import-report.json', import.meta.url), JSON.stringify({
+  articleCount: chinesePosts.length,
+  englishTranslationCount: englishPosts.length,
+  missingPublicationDates: chinesePosts.filter(post => !post.publishedAt).map(({ slug, title }) => ({ slug, title })),
+  missingImages: chinesePosts.filter(post => post.missingImages.length).map(({ slug, title, missingImages }) => ({ slug, title, images: missingImages })),
+}, null, 2) + '\n');
+await writeFile(new URL('404.html', dist), `<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — ${site.profile.name}</title><link rel="stylesheet" href="/styles/tokens.css"><link rel="stylesheet" href="/styles/site.css"><main class="container" style="padding:120px 24px"><p class="eyebrow">// 404</p><h1 style="margin:24px 0">Page not found.</h1><a class="hire-button" href="/en/">Back to home</a> · <a href="/zh/" lang="zh-CN">返回中文首页</a></main></html>`);
+console.log(`Built English and Chinese portfolios, archives and ${chinesePosts.length} complete articles in each language, with legacy URL support.`);
