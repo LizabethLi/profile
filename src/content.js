@@ -1,6 +1,6 @@
 /**
  * EDIT HERE FIRST. Personal content is separate from markup and behavior.
- * Resume content is adapted from Qiongzhu Li's supplied CV (November 2026).
+ * Resume content is adapted from Liz's supplied CV (November 2026).
  * Run `npm run build` after editing. No dependencies need to be installed.
  */
 import { basePath } from './paths.js';
@@ -8,16 +8,16 @@ import { basePath } from './paths.js';
 export const site = {
   lang: 'en',
   locale: 'en',
-  title: 'Qiongzhu Li (Liz) — AI Systems Architect & Technical Lead',
-  description: 'Qiongzhu Li (Liz), AI Systems Architect & Technical Lead. Experience in massive knowledge graphs, risk intelligence, enterprise agents and agent harnesses.',
+  title: 'Lizabeth Li — AI Systems Architect & Technical Lead',
+  description: 'Lizabeth Li, AI Systems Architect & Technical Lead. Experience in massive knowledge graphs, risk intelligence, enterprise agents and agent harnesses.',
   origin: 'https://lizabethli.github.io',
   basePath,
   profile: {
-    name: 'Qiongzhu Li',
+    name: 'Lizabeth Li',
     handle: 'liz',
     email: 'lqiongzhu@126.com',
     avatar: null, // Set a local image path when you have a portrait to use.
-    initials: 'QL',
+    initials: 'LL',
     availability: 'AI Systems Architect & Technical Lead',
     shortAvailability: 'Shanghai, China',
     intro: 'I architect and build production AI systems. My experience spans knowledge graphs with billions of nodes and roughly 100 billion edges, large-scale risk intelligence, and enterprise agents. My focus is agent harnesses and execution architecture—bringing retrieval, orchestration, and evaluation together under real-world constraints on reliability, latency, and cost.',
@@ -32,7 +32,7 @@ export const site = {
     title: '~/liz — zsh',
     typingSpeed: 28,
     lines: [
-      { command: 'whoami', output: 'qiongzhu li (liz) · AI systems architect' },
+      { command: 'whoami', output: 'lizabeth li (liz) · AI systems architect' },
       { command: 'cat focus.txt', output: 'Agent harnesses · Execution · Evaluation' },
       { command: 'cat stack.txt', output: 'Python · FastAPI · Next.js · AWS' },
       { command: 'cat community.txt', output: 'Research AI+ · RTE' },
@@ -119,10 +119,10 @@ export const site = {
     heroLinkLabel: 'Read my writing',
     // Pin homepage highlights in this order. The full archive keeps date order.
     featuredSlugs: [
-      'agent-harness-engineering',
-      'composer-2-distributed-rl',
       'research-scaling-to-rsi',
-      'clawnoter-obsidian-skill',
+      'google-ai-year-in-review',
+      'agentic-web-cooperation',
+      'openclaw-mac-mini-infrastructure',
     ],
     homeLimit: 4, // Fallback when featuredSlugs is empty.
     // Build loads Markdown from content/posts/ and metadata from content/posts.json.

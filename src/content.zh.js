@@ -6,8 +6,8 @@ export const zhSite = {
   ...site,
   lang: 'zh-CN',
   locale: 'zh',
-  title: 'Qiongzhu Li（Liz）— AI 系统架构师与技术负责人',
-  description: 'Qiongzhu Li（Liz），AI 系统架构师与技术负责人。经验涵盖数十亿节点、千亿级边的知识图谱、大规模智能风控、企业级 Agent 与 Agent Harness。',
+  title: 'Lizabeth Li — AI 系统架构师与技术负责人',
+  description: 'Lizabeth Li，AI 系统架构师与技术负责人。经验涵盖数十亿节点、千亿级边的知识图谱、大规模智能风控、企业级 Agent 与 Agent Harness。',
   profile: {
     ...site.profile,
     availability: 'AI 系统架构师与技术负责人',
@@ -23,7 +23,7 @@ export const zhSite = {
     lines: site.terminal.lines.map((line, index) => ({
       ...line,
       output: [
-        'qiongzhu li (liz) · AI 系统架构师',
+        'lizabeth li (liz) · AI 系统架构师',
         'Agent Harness · 执行架构 · 评估',
         'Python · FastAPI · Next.js · AWS',
         'Research AI+ · RTE',
