@@ -4,7 +4,8 @@ import { zhSite } from '../src/content.zh.js';
 import { renderPage } from '../src/page.js';
 import { loadPosts } from '../src/blog/posts.js';
 import { renderArchive, renderArticle } from '../src/blog/pages.js';
-import { escape } from '../src/components/shared.js';
+import { escape, link } from '../src/components/shared.js';
+import { sitePath, stripBasePath } from '../src/paths.js';
 
 // Load both languages first so an incomplete translation cannot replace a build.
 const [englishPosts, chinesePosts] = await Promise.all([loadPosts('en'), loadPosts('zh')]);
@@ -15,7 +16,7 @@ await cp(new URL('../public/', import.meta.url), dist, { recursive: true });
 await cp(new URL('../src/styles/', import.meta.url), new URL('styles/', dist), { recursive: true });
 for (const name of ['interactions.js', 'blog.js', 'language.js']) await cp(new URL(`../src/${name}`, import.meta.url), new URL(name, dist));
 async function page(path, html, markdown) {
-  const directory = new URL(path.replace(/^\//, ''), dist);
+  const directory = new URL(stripBasePath(path).replace(/^\//, ''), dist);
   await mkdir(directory, { recursive: true });
   await writeFile(new URL('index.html', directory), html);
   if (markdown !== undefined) await writeFile(new URL('source.md', directory), markdown);
@@ -35,9 +36,9 @@ for (const [base, posts] of [[site, englishPosts], [zhSite, chinesePosts]]) {
 }
 const canonicalUrls = [[site, englishPosts], [zhSite, chinesePosts]].flatMap(([base, posts]) =>
   [`/${base.locale}/`, `/${base.locale}/writing/`, ...posts.map(post => post.href)]
-    .map(path => base.origin + path));
+    .map(path => base.origin + sitePath(path)));
 await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalUrls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
-await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}${sitePath('/sitemap.xml')}\n`);
 await writeFile(new URL('.nojekyll', dist), '');
 await writeFile(new URL('../content/import-report.json', import.meta.url), JSON.stringify({
   articleCount: chinesePosts.length,
@@ -45,5 +46,5 @@ await writeFile(new URL('../content/import-report.json', import.meta.url), JSON.
   missingPublicationDates: chinesePosts.filter(post => !post.publishedAt).map(({ slug, title }) => ({ slug, title })),
   missingImages: chinesePosts.filter(post => post.missingImages.length).map(({ slug, title, missingImages }) => ({ slug, title, images: missingImages })),
 }, null, 2) + '\n');
-await writeFile(new URL('404.html', dist), `<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — ${site.profile.name}</title><link rel="stylesheet" href="/styles/tokens.css"><link rel="stylesheet" href="/styles/site.css"><main class="container" style="padding:120px 24px"><p class="eyebrow">// 404</p><h1 style="margin:24px 0">Page not found.</h1><a class="hire-button" href="/en/">Back to home</a> · <a href="/zh/" lang="zh-CN">返回中文首页</a></main></html>`);
+await writeFile(new URL('404.html', dist), `<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — ${escape(site.profile.name)}</title><link rel="stylesheet" href="${link('/styles/tokens.css')}"><link rel="stylesheet" href="${link('/styles/site.css')}"><main class="container" style="padding:120px 24px"><p class="eyebrow">// 404</p><h1 style="margin:24px 0">Page not found.</h1><a class="hire-button" href="${link('/en/')}">Back to home</a> · <a href="${link('/zh/')}" lang="zh-CN">返回中文首页</a></main></html>`);
 console.log(`Built English and Chinese portfolios, archives and ${chinesePosts.length} complete articles in each language, with legacy URL support.`);

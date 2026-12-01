@@ -16,7 +16,7 @@ export function PageShell(site, content, {
   path = localePath('/', site.locale), type = 'website', publishedAt = null, structuredData = null, localeEntry = false,
 } = {}) {
   return `<!doctype html>
-<html lang="${escape(lang)}" data-locale="${site.locale}"${localeEntry ? ' data-locale-entry="true"' : ''}>
+<html lang="${escape(lang)}" data-locale="${site.locale}" data-base-path="${escape(site.basePath)}"${localeEntry ? ' data-locale-entry="true"' : ''}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,16 +32,16 @@ export function PageShell(site, content, {
   <link rel="canonical" href="${link(site.origin + localePath(path, site.locale))}">
   ${locales.map(locale => `<link rel="alternate" hreflang="${htmlLang(locale)}" href="${link(site.origin + localePath(path, locale))}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${link(site.origin + localePath(path, 'en'))}">
-  <script src="/language.js"></script>
+  <script src="${link('/language.js')}"></script>
   ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</script>` : ''}
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/space-grotesk-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/site.css">
-  <link rel="stylesheet" href="/styles/blog.css">
-  <script type="module" src="/interactions.js"></script>
-  <script type="module" src="/blog.js"></script>
+  <link rel="icon" href="${link('/favicon.svg')}" type="image/svg+xml">
+  <link rel="preload" href="${link('/assets/space-grotesk-semibold.woff2')}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${link('/assets/inter-regular.woff2')}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${link('/styles/tokens.css')}">
+  <link rel="stylesheet" href="${link('/styles/site.css')}">
+  <link rel="stylesheet" href="${link('/styles/blog.css')}">
+  <script type="module" src="${link('/interactions.js')}"></script>
+  <script type="module" src="${link('/blog.js')}"></script>
 </head>
 <body id="top">
   <div class="background" aria-hidden="true"><div class="background-grid"></div><div class="pointer-glow"></div></div>

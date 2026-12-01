@@ -1,10 +1,11 @@
 // Shared presentation strings and canonical locale routes.
+import { sitePath, stripBasePath } from './paths.js';
 export const locales = ['en', 'zh'];
 export const htmlLang = locale => locale === 'zh' ? 'zh-CN' : 'en';
 export function localePath(path = '/', locale = 'en') {
   if (!locales.includes(locale) || !path.startsWith('/')) throw new Error('Invalid locale path');
-  const base = path.replace(/^\/(?:en|zh)(?=\/|$)/, '') || '/';
-  return `/${locale}${base}`;
+  const base = stripBasePath(path).replace(/^\/(?:en|zh)(?=\/|$)/, '') || '/';
+  return sitePath(`/${locale}${base}`);
 }
 const labels = {
   en: {

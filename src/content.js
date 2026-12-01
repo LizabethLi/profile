@@ -3,12 +3,15 @@
  * Resume content is adapted from Qiongzhu Li's supplied CV (November 2026).
  * Run `npm run build` after editing. No dependencies need to be installed.
  */
+import { basePath } from './paths.js';
+
 export const site = {
   lang: 'en',
   locale: 'en',
   title: 'Qiongzhu Li (Liz) — AI Systems Architect & Technical Lead',
   description: 'Qiongzhu Li (Liz), AI Systems Architect & Technical Lead. Experience in massive knowledge graphs, risk intelligence, enterprise agents and agent harnesses.',
   origin: 'https://lizabethli.github.io',
+  basePath,
   profile: {
     name: 'Qiongzhu Li',
     handle: 'liz',

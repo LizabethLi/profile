@@ -1,7 +1,8 @@
 # Liz 的个人主页与技术博客
 
-发布地址：https://lizabethli.github.io/  
-GitHub 仓库：https://github.com/LizabethLi/lizabethli.github.io
+发布地址：https://lizabethli.github.io/profile/
+
+GitHub 仓库：https://github.com/LizabethLi/profile
 
 这是对 [Kernel 原站](https://msjalal-kernel.framer.website/) 的独立代码复现。保留原站的版式和交互，现已使用 Qiongzhu Li（Liz）提供的简历更新个人信息、工作经历、教育经历与技能。
 
@@ -17,15 +18,17 @@ npm run check
 npm run serve
 ```
 
-打开终端显示的本地地址，默认是 `http://localhost:3000`。修改源文件后重新运行 `npm run build`，刷新页面即可。无需运行 `npm install`。不要直接双击 HTML 文件，因为资源使用站点根路径。
+打开终端显示的本地地址，默认是 `http://localhost:3000/profile/`。修改源文件后重新运行 `npm run build`，刷新页面即可。无需运行 `npm install`。不要直接双击 HTML 文件，因为资源需要通过站点路径访问。
 
 ## GitHub Pages 自动发布
 
-仓库名固定为 `lizabethli.github.io`，对应账号 `LizabethLi` 的个人主页，网址不带项目子路径。首次设置时，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+仓库名为 `profile`，以 GitHub Pages 项目站点形式发布，网址为 `https://lizabethli.github.io/profile/`。首次设置时，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 
 向 `main` 推送更新后，`.github/workflows/deploy-pages.yml` 使用 Node.js 24 执行构建和检查；全部通过才将 `dist/` 发布到 GitHub Pages。Pull Request 只运行构建与检查。也可以在 Actions 中手动运行 **Build and deploy portfolio**。
 
-`dist/` 不提交到 Git。构建会生成中英文页面、`sitemap.xml`、`robots.txt` 和 `.nojekyll`。正式网址集中配置在 `src/content.js` 的 `origin`；以后绑定独立域名时，需同时更新此配置和 GitHub Pages 的域名设置。
+`dist/` 不提交到 Git。构建会生成中英文页面、`sitemap.xml`、`robots.txt` 和 `.nojekyll`。域名配置在 `src/content.js` 的 `origin`，部署路径配置在 `src/paths.js` 的 `basePath`，当前为 `/profile`。以后使用独立域名根目录时，需更新 `origin`、将 `basePath` 设为空字符串，并同步 GitHub Pages 的域名设置。文件仍直接输出到 `dist/` 根目录，由托管服务挂载到 `/profile/`。
+
+站点地图地址为 `https://lizabethli.github.io/profile/sitemap.xml`。项目目录中的 `robots.txt` 不替代域名根目录的爬虫规则；可以向搜索引擎直接提交站点地图。
 
 本地素材恢复报告和含个人磁盘路径的溯源记录已加入 `.gitignore`，不会进入公共仓库，构建也不依赖这些记录。
 
@@ -35,11 +38,12 @@ npm run serve
 | --- | --- | --- |
 | 姓名、头像、邮箱、简介、可用状态 | `src/content.js` | `profile` |
 | 浏览器标题、SEO、正式域名 | `src/content.js` | `title`、`description`、`origin` |
+| GitHub Pages 项目路径 | `src/paths.js` | `basePath`；统一生成页面、资源和语言切换链接 |
 | 导航、终端命令、统计数字 | `src/content.js` | `navigation`、`terminal`、`stats` |
 | 工作经历、教育经历、社区参与 | `src/content.js` | `resume.work`、`resume.education`、`resume.engagement` |
 | 博客中文原文与英文译文 | `content/posts/*.md`、`content/posts/en/*.md` | 第一行 `# 标题`，其余为完整 Markdown 正文 |
 | 中文个人资料 | `src/content.zh.js` | 复用英文版身份与资源，单独维护中文履历与介绍 |
-| 全站界面翻译、语言路径 | `src/locales.js`、`src/language.js` | 双语文案、`/en/` 与 `/zh/`、访客语言偏好 |
+| 全站界面翻译、语言路径 | `src/locales.js`、`src/language.js` | 双语文案、`/profile/en/` 与 `/profile/zh/`、访客语言偏好 |
 | 博客日期、标签、摘要和顺序 | `content/posts.json` | `publishedAt`、`tags`、可选 `summary`；构建时自动倒序 |
 | 文末原始发布平台和原文链接 | `content/posts.json` | `sourcePlatform`、`sourceUrl`；完整链接清单见 `PUBLICATION-SOURCES.md` |
 | 博客图片映射与导入缺项 | `content/assets.json`、`content/import-report.json` | 本地图片路径、待补日期、缺失配图 |
@@ -106,14 +110,14 @@ profile: {
 
 当前网站正文已去除开头的公众号关注提示、通用作者简介和公众号横幅，英文译文同步清理；文章模板的文末关注引导已改为原始发布来源。正文中的截图、图表和资料链接保持完整。
 
-- `/en/` 与 `/zh/`：英文和中文主页。
-- `/en/writing/` 与 `/zh/writing/`：各语言完整博客列表。
-- `/en/writing/<slug>/` 与 `/zh/writing/<slug>/`：同一文章的英文译文和中文原文。
+- `/profile/en/` 与 `/profile/zh/`：英文和中文主页。
+- `/profile/en/writing/` 与 `/profile/zh/writing/`：各语言完整博客列表。
+- `/profile/en/writing/<slug>/` 与 `/profile/zh/writing/<slug>/`：同一文章的英文译文和中文原文。
 - 各文章路径下的 `source.md`：当前语言的完整 Markdown，可从文章末尾下载。
-- `/`、`/writing/` 和旧文章链接继续有效：默认进入英文；访客选过语言后，按浏览器本地偏好进入对应版本。关闭 JavaScript 时，这些旧路径仍提供完整英文内容。
+- `/profile/`、`/profile/writing/` 和未带语言前缀的文章入口：默认进入英文；访客选过语言后，按浏览器本地偏好进入对应版本。关闭 JavaScript 时，这些入口仍提供完整英文内容。改名前域名根目录下的网址不会由 GitHub 自动重定向到新项目路径。
 - 首页 Writing：紧接个人介绍展示精选文章，位于 Resume 之前。顶部 Writing 导航和首屏「Read my writing」都滚动到这个区块；「查看全部文章」进入当前语言的文章列表。
 
-顶部 EN / 中文切换在手机端也始终显示。切换博客语言会保留同一篇文章；切换主页语言会保留 Resume、Skills 等区块位置。显式的 `/en/` 或 `/zh/` 链接始终以链接语言为准，便于分享指定版本；偏好仅影响未带语言前缀的旧入口。偏好存于浏览器本地的 `kernel-language`，存储不可用时切换仍可使用。
+顶部 EN / 中文切换在手机端也始终显示。切换博客语言会保留同一篇文章；切换主页语言会保留 Resume、Skills 等区块位置。显式的 `/profile/en/` 或 `/profile/zh/` 链接始终以链接语言为准，便于分享指定版本；偏好仅影响未带语言前缀的入口。偏好存于浏览器本地的 `kernel-language`，存储不可用时切换仍可使用。
 
 英文译文是可独立编辑的静态文件，不依赖访客浏览器的自动翻译或在线翻译 API。`translations.en.sourceSha256` 记录该译文对应的中文源文件版本。修改中文后，需要核对并同步英文，然后通过 `sha256sum content/posts/<slug>.md` 更新该字段；构建会拦截过期或缺失的译文，避免两种语言的内容无意间不一致。`sourceSha256`（文章顶层字段）仅保留首次导入记录。`headingLines` 可恢复中文导出文本的章节；英文推荐直接使用标准 Markdown 标题。
 
@@ -156,11 +160,11 @@ Markdown 使用已随源码附带的 Marked 17.0.5 解析器（MIT，许可证�
 
 ## 部署与迁移
 
-运行 `npm run build` 后，把 `dist/` 作为静态站点根目录部署即可；没有数据库、后端服务和平台专用运行时。可迁移到支持静态网站的托管平台，或继续在当前 Sites 站点上更新。
+运行 `npm run build` 后，将 `dist/` 部署到配置的挂载路径（当前为 `/profile/`）；没有数据库、后端服务和平台专用运行时。迁移到其他静态托管平台前，按新域名和挂载目录更新 `origin` 与 `basePath`。
 
 当前站点的 `.openai/hosting.json` 保存站点身份。更新当前站点时保留此文件；创建独立的新站点时不要复用旧的 `project_id`。可移植源码包不会包含该身份文件、Git 元数据或凭据。
 
 ## 验证
 
-`npm run check` 验证双语页面和旧链接的本地资源、跨页链接、导航锚点、标题、完整正文、Markdown 下载与日期排序；还会检查同篇语言切换、默认英文、偏好恢复、存储不可用的回退、canonical/hreflang、英文界面残留中文，以及安全 Markdown 渲染。交互和视觉检查以浏览器实际表现为准。
+`npm run check` 验证双语页面和未带语言前缀入口的本地资源、跨页链接、导航锚点、标题、完整正文、Markdown 下载与日期排序；还会检查项目路径前缀、字体、404 链接、同篇语言切换、默认英文、偏好恢复、存储不可用的回退、canonical/hreflang、站点地图、英文界面残留中文，以及安全 Markdown 渲染。交互和视觉检查以浏览器实际表现为准。
 

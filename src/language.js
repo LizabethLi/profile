@@ -2,13 +2,16 @@
 // Legacy unprefixed URLs select the saved language, defaulting to English.
 (() => {
   const key = 'kernel-language';
-  const explicit = location.pathname.match(/^\/(en|zh)(?=\/|$)/)?.[1];
+  const mount = document.documentElement.dataset.basePath || '';
+  const path = mount && (location.pathname === mount || location.pathname.startsWith(mount + '/'))
+    ? location.pathname.slice(mount.length) || '/' : location.pathname;
+  const explicit = path.match(/^\/(en|zh)(?=\/|$)/)?.[1];
   if (!explicit) {
     let preferred = 'en';
     try { if (localStorage.getItem(key) === 'zh') preferred = 'zh'; } catch {}
-    const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+    const base = path.endsWith('/') ? path : path + '/';
     if (document.documentElement.dataset.localeEntry === 'true') {
-      location.replace('/' + preferred + base + location.search + location.hash);
+      location.replace(mount + '/' + preferred + base + location.search + location.hash);
     }
   }
   document.addEventListener('click', event => {
@@ -18,6 +21,6 @@
     if (locale !== 'en' && locale !== 'zh') return;
     try { localStorage.setItem(key, locale); } catch {}
     // Section IDs are shared on the home page; article headings may differ.
-    if (/^\/(?:en|zh)?\/?$/.test(location.pathname) && location.hash) anchor.hash = location.hash;
+    if (/^\/(?:en|zh)?\/?$/.test(path) && location.hash) anchor.hash = location.hash;
   });
 })();

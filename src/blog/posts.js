@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { messages, localePath, localizeTags } from '../locales.js';
 import { readFile } from 'node:fs/promises';
 import { Marked, Renderer } from '../vendor/marked.esm.js';
-import { escape } from '../components/shared.js';
+import { escape, link } from '../components/shared.js';
 
 const contentRoot = new URL('../../content/', import.meta.url);
 const plain = tokens => tokens.map(token => token.type === 'image' ? '' : token.tokens ? plain(token.tokens) : token.items ? plain(token.items) : (token.text || '')).join('');
@@ -82,7 +82,7 @@ export function renderMarkdown(body, { assets = [], headingLines = [], locale = 
       const url = safeHref(href);
       const label = this.parser.parseInline(tokens);
       if (!url) return label;
-      return `<a href="${escape(url)}"${title ? ` title="${escape(title)}"` : ''}${/^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+      return `<a href="${link(url)}"${title ? ` title="${escape(title)}"` : ''}${/^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
     },
     image({ href, title, text }) {
       const asset = assets.find(item => href.split(/[?#]/)[0] === item.remotePrefix);
@@ -91,7 +91,7 @@ export function renderMarkdown(body, { assets = [], headingLines = [], locale = 
         missingImages.push({ position: missingImages.length + 1, alt: text, source: href, reason: href.startsWith('data:image/svg+xml') ? 'transparent-export-placeholder' : 'image-not-available' });
         return `<span class="missing-image" role="img" aria-label="${t.missingImage}"><span>${t.missingImage}</span><small>${t.missingImageDetail}</small></span>`;
       }
-      return `<img class="post-image" src="${escape(url)}" alt="${escape((locale === 'en' ? asset?.altEn : asset?.alt) || text)}"${title ? ` title="${escape(title)}"` : ''} loading="lazy" decoding="async">`;
+      return `<img class="post-image" src="${link(url)}" alt="${escape((locale === 'en' ? asset?.altEn : asset?.alt) || text)}"${title ? ` title="${escape(title)}"` : ''} loading="lazy" decoding="async">`;
     },
     table(token) {
       return `<div class="table-scroll" tabindex="0" role="region" aria-label="${t.table}">${Renderer.prototype.table.call(this, token)}</div>`;

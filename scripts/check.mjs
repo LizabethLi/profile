@@ -8,6 +8,7 @@ import { renderPage } from '../src/page.js';
 import { loadPosts, renderMarkdown, sortPosts, validPublicationDate, validSourceUrl } from '../src/blog/posts.js';
 import { escape } from '../src/components/shared.js';
 import { localePath } from '../src/locales.js';
+import { basePath, sitePath, stripBasePath } from '../src/paths.js';
 
 const root = resolve(new URL('../dist', import.meta.url).pathname);
 const english = await loadPosts('en');
@@ -20,21 +21,27 @@ const pages = ['', 'en/', 'zh/'].flatMap(prefix => suffixes.map(path => prefix +
 const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(sitemapUrls.length, new Set(sitemapUrls).size, 'Sitemap has no duplicate URLs');
-assert.deepEqual(new Set(sitemapUrls), new Set(['en/', 'zh/'].flatMap(prefix => suffixes.map(path => site.origin + '/' + prefix + path.replace(/index\.html$/, '')))), 'Sitemap includes all localized canonical pages and no legacy aliases');
-assert((await readFile(resolve(root, 'robots.txt'), 'utf8')).includes(`Sitemap: ${site.origin}/sitemap.xml`), 'Robots file advertises the production sitemap');
+assert.deepEqual(new Set(sitemapUrls), new Set(['en/', 'zh/'].flatMap(prefix => suffixes.map(path => site.origin + sitePath('/' + prefix + path.replace(/index\.html$/, ''))))), 'Sitemap includes all localized canonical pages and no legacy aliases');
+assert((await readFile(resolve(root, 'robots.txt'), 'utf8')).includes(`Sitemap: ${site.origin}${sitePath('/sitemap.xml')}`), 'Robots file advertises the production sitemap');
 await access(resolve(root, '.nojekyll'));
+async function checkLocalLinks(output, page) {
+  for (const [, pathname] of output.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
+    assert(pathname.startsWith(basePath + '/'), `${page}: link stays under the deployment path: ${pathname}`);
+    const target = resolve(root, `.${stripBasePath(pathname)}`);
+    await access(pathname.endsWith('/') ? resolve(target, 'index.html') : target);
+  }
+}
+await checkLocalLinks(await readFile(resolve(root, '404.html'), 'utf8'), '404.html');
 for (const page of pages) {
   const output = await readFile(resolve(root, page), 'utf8');
   const ids = [...output.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size, `${page}: HTML IDs must be unique`);
   assert.equal((output.match(/<h1[ >]/g) || []).length, 1, `${page}: one primary title`);
   for (const [, id] of output.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(id), `${page}: anchor #${id} exists`);
-  for (const [, pathname] of output.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
-    const target = resolve(root, `.${pathname}`);
-    await access(pathname.endsWith('/') ? resolve(target, 'index.html') : target);
-  }
+  await checkLocalLinks(output, page);
   for (const [, pathname, id] of output.matchAll(/href="(\/[^"#?]*)#([^"?]+)"/g)) {
-    const destination = await readFile(resolve(root, `.${pathname}`, 'index.html'), 'utf8');
+    assert(pathname.startsWith(basePath + '/'), `${page}: section link stays under the deployment path`);
+    const destination = await readFile(resolve(root, `.${stripBasePath(pathname)}`, 'index.html'), 'utf8');
     assert(destination.includes(`id="${id}"`), `${page}: cross-page anchor exists`);
   }
   assert(!/<img[^>]+src="(?:https?:|data:)/.test(output), `${page}: local images only`);
@@ -56,6 +63,7 @@ for (const page of pages) {
   assert(output.includes(`rel="canonical" href="${site.origin + localePath(path, locale)}"`), `${page}: localized canonical`);
   assert(output.includes(`hreflang="zh-CN" href="${site.origin + localePath(path, 'zh')}"`));
   assert(output.includes(`<html lang="${locale === 'zh' ? 'zh-CN' : 'en'}"`));
+  assert(output.includes(`data-base-path="${basePath}"`), `${page}: browser language routing knows the deployment path`);
   if (locale === 'en') {
     const prose = output.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '').replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, '').replace(/<a\b[^>]*data-set-language="zh"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, '');
     assert(!/[\u3400-\u9fff]/.test(prose), `${page}: English prose has no untranslated Chinese`);
@@ -63,7 +71,12 @@ for (const page of pages) {
 }
 for (const file of await readdir(resolve(root, 'styles'))) {
   const css = await readFile(resolve(root, 'styles', file), 'utf8');
-  for (const [, path] of css.matchAll(/url\(['"]?(\/[^'"\)]+)['"]?\)/g)) await access(resolve(root, `.${path}`));
+  for (const [, path] of css.matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)) {
+    if (path.startsWith('/')) {
+      assert(path.startsWith(basePath + '/'), `${file}: CSS asset stays under the deployment path`);
+      await access(resolve(root, `.${stripBasePath(path)}`));
+    } else await access(resolve(root, 'styles', path));
+  }
 }
 for (const [base, posts] of [[site, english], [zhSite, chinese]]) {
   const html = await readFile(resolve(root, base.locale, 'index.html'), 'utf8');
@@ -72,7 +85,7 @@ for (const [base, posts] of [[site, english], [zhSite, chinese]]) {
   assert.equal((html.match(/class="skill-card /g) || []).length, site.skills.groups.length);
   assert.equal((html.match(/class="writing-card /g) || []).length, site.writing.featuredSlugs.length);
   const featured = [...html.matchAll(/<a class="post-title-link" href="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(featured, site.writing.featuredSlugs.map(slug => `/${base.locale}/writing/${slug}/`), 'Selected highlights stay in their chosen order');
+  assert.deepEqual(featured, site.writing.featuredSlugs.map(slug => sitePath(`/${base.locale}/writing/${slug}/`)), 'Selected highlights stay in their chosen order');
   const archive = await readFile(resolve(root, base.locale, 'writing/index.html'), 'utf8');
   assert.equal((archive.match(/data-post-card /g) || []).length, posts.length);
   let previousIndex = -1;
@@ -80,9 +93,9 @@ for (const [base, posts] of [[site, english], [zhSite, chinese]]) {
     const index = archive.indexOf(`href="${post.href}"`);
     assert(index > previousIndex, 'Archive follows descending publication order');
     previousIndex = index;
-    const downloadable = await readFile(resolve(root, `.${post.href}source.md`), 'utf8');
+    const downloadable = await readFile(resolve(root, `.${stripBasePath(post.href)}source.md`), 'utf8');
     assert.equal(downloadable, post.original, `${post.slug}: complete localized Markdown download`);
-    const article = await readFile(resolve(root, `.${post.href}index.html`), 'utf8');
+    const article = await readFile(resolve(root, `.${stripBasePath(post.href)}index.html`), 'utf8');
     assert(article.includes(post.html), `${post.slug}: complete body rendered`);
     assert.equal((article.match(/class="missing-image"/g) || []).length, post.missingImages.length);
     assert(post.headings.every(heading => heading.text.trim()), 'No empty entries in the contents');
@@ -108,12 +121,13 @@ assert(formatted.includes('<strong>这是一句中文。</strong>后续文字') 
 
 // Verify visitor-facing routing scenarios, including blocked browser storage.
 const languageScript = await readFile(new URL('../src/language.js', import.meta.url), 'utf8');
-function languageScenario({ path = '/', preference = null, blocked = false, search = '', hash = '' } = {}) {
+function languageScenario({ path = '/', mount = '', preference = null, blocked = false, search = '', hash = '' } = {}) {
   let destination, listener, saved = preference;
+  const localPath = mount && (path === mount || path.startsWith(mount + '/')) ? path.slice(mount.length) || '/' : path;
   const context = {
     location: { pathname: path, search, hash, replace: value => { destination = value; } },
     localStorage: { getItem: () => { if (blocked) throw Error('blocked'); return saved; }, setItem: (_, value) => { if (blocked) throw Error('blocked'); saved = value; } },
-    document: { documentElement: { dataset: { localeEntry: /^\/(en|zh)(\/|$)/.test(path) ? '' : 'true' } }, addEventListener: (_, fn) => { listener = fn; } },
+    document: { documentElement: { dataset: { basePath: mount, localeEntry: /^\/(en|zh)(\/|$)/.test(localPath) ? '' : 'true' } }, addEventListener: (_, fn) => { listener = fn; } },
   };
   runInNewContext(languageScript, context);
   return { destination, choose(locale) { const anchor = { dataset: { setLanguage: locale }, hash: '' }; listener({ target: { closest: () => anchor }, button: 0 }); return { saved, hash: anchor.hash }; } };
@@ -127,4 +141,12 @@ assert.equal(languageScenario({ path: '/zh/', preference: 'en' }).destination, u
 assert.equal(languageScenario({ blocked: true }).destination, '/en/');
 assert.deepEqual(languageScenario({ path: '/en/', hash: '#resume' }).choose('zh'), { saved: 'zh', hash: '#resume' });
 assert.equal(languageScenario({ path: '/zh/writing/openclaw-device-sync/' }).choose('en').saved, 'en');
-console.log(`Passed: ${pages.length} pages; ${english.length} full bilingual articles; localized routing, preference fallback, canonical/hreflang, dates, publication links and missing-link fallback, navigation, assets, downloads and safe Markdown.`);
+assert.equal(languageScenario({ mount: '/profile', path: '/profile/' }).destination, '/profile/en/');
+assert.equal(languageScenario({ mount: '/profile', path: '/profile', preference: 'zh' }).destination, '/profile/zh/');
+assert.equal(languageScenario({ mount: '/profile', path: '/profile/', blocked: true }).destination, '/profile/en/');
+assert.equal(languageScenario({ mount: '/profile', path: '/profile/writing/openclaw-device-sync/', preference: 'zh', search: '?q=Agent', hash: '#section-2' }).destination, '/profile/zh/writing/openclaw-device-sync/?q=Agent#section-2');
+assert.equal(languageScenario({ mount: '/profile', path: '/profile/en/writing/openclaw-device-sync/', preference: 'zh' }).destination, undefined);
+assert.equal(languageScenario({ mount: '/profile', path: '/profile/zh/', preference: 'en' }).destination, undefined);
+assert.deepEqual(languageScenario({ mount: '/profile', path: '/profile/en/', hash: '#resume' }).choose('zh'), { saved: 'zh', hash: '#resume' });
+assert.deepEqual(languageScenario({ mount: '/profile', path: '/profile/en/writing/openclaw-device-sync/', hash: '#section-2' }).choose('zh'), { saved: 'zh', hash: '' });
+console.log(`Passed: ${pages.length} pages; ${english.length} full bilingual articles; project-path routing, language preferences, canonical/hreflang, sitemap, dates, publication links, navigation, assets, downloads and safe Markdown.`);

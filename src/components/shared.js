@@ -1,10 +1,11 @@
 import { messages } from '../locales.js';
+import { sitePath } from '../paths.js';
 export const escape = (value) => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
 export function link(value) {
   const url = String(value);
   if (!/^(https?:\/\/|mailto:|\/|#)/i.test(url) || url.startsWith('//')) throw new Error(`Unsupported URL: ${url}`);
-  return escape(url);
+  return escape(sitePath(url));
 }
 
 export function icon(name, className = '') {
