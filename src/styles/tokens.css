@@ -18,7 +18,7 @@
   --button-text: #ffffff;
   --nav-background: #f6f6f3d1;
   --dark-surface: #0f1115;
-  --glow: #5b4bff24;
+  --glow: #5b4bff14;
   --font-body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-heading: 'Space Grotesk', var(--font-body);
   --font-mono: 'JetBrains Mono', monospace;
@@ -43,7 +43,7 @@
     --button-text: #0f1115;
     --nav-background: #0d0e12d1;
     --dark-surface: #0a0b0e;
-    --glow: #8c80ff2e;
+    --glow: #8c80ff1c;
   }
 }
 

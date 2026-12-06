@@ -9,6 +9,7 @@ import { loadPosts, renderMarkdown, sortPosts, validPublicationDate, validSource
 import { escape } from '../src/components/shared.js';
 import { localePath } from '../src/locales.js';
 import { basePath, sitePath, stripBasePath } from '../src/paths.js';
+import { checkSeo } from './check-seo.mjs';
 
 const root = resolve(new URL('../dist', import.meta.url).pathname);
 const english = await loadPosts('en');
@@ -82,7 +83,12 @@ for (const [base, posts] of [[site, english], [zhSite, chinese]]) {
   const html = await readFile(resolve(root, base.locale, 'index.html'), 'utf8');
   assert.equal((html.match(/class="experience-item"/g) || []).length, site.resume.work.length);
   assert.equal((html.match(/class="education-item"/g) || []).length, site.resume.education.length);
-  assert.equal((html.match(/class="skill-card /g) || []).length, site.skills.groups.length);
+  const skills = html.match(/<dl class="resume-skill-list">([\s\S]*?)<\/dl>/)?.[1];
+  assert(skills, 'Resume displays its skills directly');
+  for (const group of base.skills.groups) {
+    assert(skills.includes(escape(group.name)), 'Every skill category remains in the resume');
+    for (const item of group.items) assert(skills.includes(escape(item)), `Resume retains skill: ${item}`);
+  }
   assert.equal((html.match(/class="writing-card /g) || []).length, site.writing.featuredSlugs.length);
   const featured = [...html.matchAll(/<a class="post-title-link" href="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(featured, site.writing.featuredSlugs.map(slug => sitePath(`/${base.locale}/writing/${slug}/`)), 'Selected highlights stay in their chosen order');
@@ -149,4 +155,5 @@ assert.equal(languageScenario({ mount: '/profile', path: '/profile/en/writing/op
 assert.equal(languageScenario({ mount: '/profile', path: '/profile/zh/', preference: 'en' }).destination, undefined);
 assert.deepEqual(languageScenario({ mount: '/profile', path: '/profile/en/', hash: '#resume' }).choose('zh'), { saved: 'zh', hash: '#resume' });
 assert.deepEqual(languageScenario({ mount: '/profile', path: '/profile/en/writing/openclaw-device-sync/', hash: '#section-2' }).choose('zh'), { saved: 'zh', hash: '' });
+await checkSeo(root, [[site, english], [zhSite, chinese]]);
 console.log(`Passed: ${pages.length} pages; ${english.length} full bilingual articles; project-path routing, language preferences, canonical/hreflang, sitemap, dates, publication links, navigation, assets, downloads and safe Markdown.`);

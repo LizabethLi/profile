@@ -17,10 +17,10 @@ export function icon(name, className = '') {
   return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
 }
 
-export function copyButton(site, variant = '') {
-  return `<button class="copy-button ${variant}" type="button" data-copy-email="${escape(site.profile.email)}" data-copy-label="${escape(site.ui.copyLabel)}" data-copied-label="${escape(site.ui.copiedLabel)}" data-copy-status="${escape(messages(site.locale).copyStatus)}" aria-label="${messages(site.locale).copy} ${escape(site.profile.email)}">
+export function copyButton(site, variant = '', { iconOnly = false } = {}) {
+  return `<button class="copy-button ${variant}" type="button" data-copy-email="${escape(site.profile.email)}" data-copy-label="${escape(site.ui.copyLabel)}" data-copied-label="${escape(site.ui.copiedLabel)}" data-copy-status="${escape(messages(site.locale).copyStatus)}" aria-label="${messages(site.locale).copy} ${escape(site.profile.email)}"${iconOnly ? ` title="${escape(site.ui.copyLabel)}"` : ''}>
     ${icon('copy', 'copy-icon')}${icon('check', 'check-icon')}
-    <span class="copy-label">${escape(site.ui.copyLabel)}</span><span class="copy-address">${escape(site.profile.email)}</span>
+    <span class="copy-label${iconOnly ? ' sr-only' : ''}">${escape(site.ui.copyLabel)}</span>${iconOnly ? '' : `<span class="copy-address">${escape(site.profile.email)}</span>`}
   </button>`;
 }
 

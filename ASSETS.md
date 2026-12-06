@@ -34,10 +34,21 @@ The 17 files in `content/posts/` originate from the owner's supplied Markdown ar
 
 On 2026-11-30, the publication banner, follow prompts and generic author introductions were removed from article openings in both languages. `liz-banner.gif` remains as an unused source asset; body screenshots and illustrations remain in place. Article footers now display the original publication and its URL when known. Source-link evidence is recorded in `content/publication-sources.json`.
 
-Sixteen image positions in the imported articles originally contained transparent 1 × 1 SVG placeholders. Twelve positions were restored using original images matched to the owner's Obsidian drafts. On 2026-11-30, all three ClawNoter screenshot positions were restored from the saved published article in `Liz's Vault/Collections`, replacing two remaining placeholders and a temporary draft example. The selected screenshots retain the publication's watermark. The RTE architecture comparison was restored as a Markdown table from the original draft, with an English translation.
+Sixteen image positions in the imported articles originally contained transparent 1 × 1 SVG placeholders. Twelve positions were restored using original images matched to the owner's drafts. On 2026-11-30, all three ClawNoter screenshot positions were restored from the saved published article, replacing two remaining placeholders and a temporary draft example. The selected screenshots retain the publication's watermark. The RTE architecture comparison was restored as a Markdown table from the original draft, with an English translation.
 
 The 15 recovered image files live in article-specific directories under `public/assets/blog/` and are copied byte-for-byte, including existing annotations, watermarks and redactions. Their source paths, SHA-256 hashes, matching evidence and bilingual alt text are recorded in `content/recovered-assets.json`; the replaced draft example is retained in the provenance history. Both language versions use the same images; screenshots retain their original language. Translation source hashes were updated after synchronizing the changes.
 
 All 16 originally missing positions are now restored (15 images and one table); no known image placeholders remain. `content/import-report.json` reports the current missing images. `IMAGE-RECOVERY.md` records the recovery and the audit of other articles. A ClawNoter cover was also found in the saved collection but was not added to the article's three existing body-image positions.
 
 The bundled Markdown parser is Marked 17.0.5, MIT licensed; see `src/vendor/marked-LICENSE.md`.
+
+## December 2026 open-source showcase
+
+The product cover and screenshot below are copied byte-for-byte from the owner's local project assets. No cropping, editing or recompression was performed. The Clawnoter card reuses the previously recovered `saved-article-example.png` from the owner's article. Full-size images remain available from each card.
+
+| Local file | Project source |
+| --- | --- |
+| `public/assets/projects/publishing-toolkit.png` | [Markdown Publishing Toolkit product cover](https://github.com/LizabethLi/markdown-to-wechat-converter/blob/main/assets/og-image.png) |
+| `public/assets/projects/copy2translate.png` | [Copy2Translate application screenshot](https://github.com/LizabethLi/Copy2Translate/blob/main/images/tool.png) |
+
+Enterprise case cards use owner-approved career summaries, technical descriptions and scale figures. Internal research documents, application screenshots and implementation diagrams are not included.

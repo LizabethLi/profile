@@ -35,8 +35,9 @@ cd profile
 
 | 内容 | 文件 |
 | --- | --- |
-| 英文介绍、展示名、联系方式、职业经历、项目、技能、首页精选 | [src/content.js](../src/content.js) |
+| 英文介绍、展示名、联系方式、职业经历、技能、首页精选 | [src/content.js](../src/content.js) |
 | 中文介绍、职业经历、技能等对应文案 | [src/content.zh.js](../src/content.zh.js) |
+| 中英文系统案例、开源作品卡片、项目职责与链接 | [src/showcase.js](../src/showcase.js) |
 | 中文文章 | [content/posts/](../content/posts/) |
 | 英文文章 | [content/posts/en/](../content/posts/en/) |
 | 文章日期、标签、原文 URL、中英文文件对应关系 | [content/posts.json](../content/posts.json) |
@@ -44,9 +45,21 @@ cd profile
 | 头像、二维码、字体等资源 | [public/assets/](../public/assets/) |
 | GitHub 仓库首页的个人介绍 | [README.md](../README.md) |
 
-展示名通过 `profile.name` 统一使用 **Lizabeth Li**，头像文字通过 `profile.initials` 配置为 `LL`。浏览器标题、搜索摘要和终端介绍也应同步修改；GitHub、LinkedIn 等已有账号链接按实际地址维护。
+展示名通过 `profile.name` 统一使用 **Lizabeth Li**，头像文字通过 `profile.initials` 配置为 `LL`。浏览器标题、搜索摘要也应同步修改；GitHub、LinkedIn 等已有账号链接按实际地址维护。
 
-`src/content.zh.js` 继承英文版的身份和资源信息，再单独维护中文文案。更新职业经历或成果数字时，应同步两种语言。
+首页正文按「履历 → 代表性项目 → 博客精选 → 开源作品」排列。顶部导航仅保留履历、项目、博客和开源作品四项；介绍下方不再重复显示快捷跳转，也不在导航栏重复放置联系按钮。「工作之外」与「技术与能力」以履历内的普通段落及分类文本行直接展示，使用与工作经历、教育经历一致的标题层级，不使用独立卡片或折叠。首屏右侧的 `#connect` 终端联系卡从 `profile.email`、`socials` 和 `contact.wechat` 读取内容，以 `cat email.txt`、`cat socials.txt`、`cat wechat.md` 展示邮箱、社交链接和公众号二维码。命令快速播放一次打字效果，再逐组显示输出；点击、键盘聚焦或开启减少动态效果时立即展示全部内容，无 JavaScript 时也显示完整内容。这些命令仅用于展示，不执行系统操作。邮箱可点击或复制，二维码可点开原图。页面底部不再重复联系区；首页及文章页的页脚仅显示 `© 2026 Lizabeth Li`，年份与姓名分别从 `footer.year` 和 `profile.name` 读取。
+
+背景鼠标光斑为 160px，颜色透明度由 `src/styles/tokens.css` 的 `--glow` 控制。光斑直接跟随鼠标中心，不对位置做缓动；鼠标离开页面或窗口失焦时隐藏，触屏和减少动态效果模式下关闭。卡片本身的悬停高亮独立保留。
+
+`src/content.zh.js` 继承英文版的身份和资源信息，再单独维护中文文案。更新职业经历或已获准公开的成果数字时，应同步两种语言。
+
+代表性项目在 `src/showcase.js` 中维护中英文内容：`summary` 是收起时显示的简短概览，`role` 是已确认的个人职责，`approach` 和 `caseNotes` 是展开后显示的技术方向与案例说明，`metrics` 是已获准公开的规模信息。项目可通过自己的 `scaleLabel` 指定数据类型，页面与 Markdown 导出使用同一标签；由月量推算的年量应注明年化估算。项目数组按新旧顺序排列：企业级 AI Copilot、市场洞察、临床试验方案文档智能、大规模资金图谱，中英文保持一致。案例说明使用原生折叠组件，不依赖 JavaScript。
+
+公开案例使用已经确认可披露的个人职责、技术方法、项目规模、履历成果和概括性的架构描述。维护时保留这些已获准公开的内容，不能仅因项目属于企业工作就一律删去技术深度或成果数字。
+
+内部实现材料只用于理解背景，不随网站公开。不得把内部研究文档、源代码片段、数据库与接口结构、网络地址、权限规则明细、配置参数、部署拓扑或运维步骤直接复制或转述成公开案例，也不得将其加入 README、SEO、agent 文本或源码包。未确认职责和业务用途推测仍不写入公开文案。新增内容沿用已确认的披露范围，不从内部资料自动扩写。
+
+私有底稿和旧历史备份保存在忽略的 `.private/` 下，不提交、不打包，也不加入 SEO 或 agent 索引。若底稿曾进入未发布提交，需要重建干净提交；仅新增删除提交不能清除历史内容。
 
 `dist/` 是自动生成的发布结果，不作为内容编辑入口，也不提交到 Git。`.github/workflows/deploy-pages.yml` 是发布流程，只有调整构建环境或部署方式时才需要改它。
 
@@ -76,9 +89,32 @@ npm run check
 npm run serve
 ```
 
-预览地址为 `http://localhost:3000/profile/`。修改源文件后重新构建，再刷新页面。
+预览服务默认从 3000 端口开始；被占用时自动尝试后续端口，最多尝试到 3020。以终端成功启动后打印的中文或英文地址为准，例如 `http://127.0.0.1:3001/profile/zh/`，不要继续使用旧的预览链接。预览期间保持终端窗口打开，按 Ctrl+C 停止。需要指定起始端口时可用 `PORT=4000 npm run serve`。修改源文件后重新构建，再刷新页面。
 
 检查覆盖中英文页面、项目路径、文章正文、语言切换、图片和字体、原文链接、Markdown 下载、站点地图及安全 Markdown 渲染。页面布局和交互仍需在浏览器中查看。
+
+## SEO 与 agent 文本入口
+
+SEO/GEO 的首轮修改只影响 HTML 的 `<head>`、结构化数据和独立文本文件，正文、样式、卡片及客户端交互不变。
+
+- `src/seo.js`：中英文主页的 `ProfilePage` / `Person`，博客目录的 `CollectionPage`，文章的 `BlogPosting`。所有页面共用同一作者标识；主页身份链接来自现有社交账号，文章记录已确认的原文来源和中英翻译关系。
+- `src/page.js`：作者关联、Open Graph 规范网址与语言、分享标题及摘要，以及文本版本的发现链接。未配置人像或封面时不填虚构的分享图片。
+- `src/agent-content.js`：只读取现有公开页面数据，自动生成 `/profile/llms.txt`、`/profile/en/source.md`、`/profile/zh/source.md` 和两种语言的 `/writing/source.md`。已有文章的 `source.md` 保持原样；项目链接使用现有标题锚点。
+- `scripts/check-seo.mjs`：随 `npm run check` 执行，检查作者身份、原始来源、翻译对应、元信息、文本内容与导航链接。未知发表日期保持缺省，不把构建时间写成内容更新时间。
+
+这些文本文件由 `npm run build` 生成，直接维护 `src/content.js`、`src/content.zh.js`、`src/showcase.js` 和文章源文件即可。不要把内部项目研究文档放入文本索引。
+
+`llms.txt` 是辅助 agent 阅读的提案，不能保证搜索收录或 AI 引用。页面通过 `rel="alternate" type="text/markdown"` 指向文本版本，通过 `rel="describedby"` 指向站点索引；它们都位于 `<head>`，不增加可见界面元素。
+
+当前 GitHub Pages 站点部署在 `/profile/`。标准爬虫读取的是 `https://lizabethli.github.io/robots.txt`，项目生成的 `/profile/robots.txt` 只记录规则和 sitemap，不能代替域名根目录的配置。没有根目录 robots 文件本身不等于禁止抓取；本次没有更改根目录站点，也没有更改模型训练抓取偏好。
+
+发布后再做线上验证：
+
+1. 在 Google Search Console 和 Bing Webmaster Tools 验证 `https://lizabethli.github.io/profile/`，提交 `/profile/sitemap.xml`。这些步骤需要对应站长账户，不会由本地构建自动完成。
+2. 用 URL 检查及结构化数据验证工具检查中英文主页和一篇文章；确认线上文本入口、资源、规范网址均可访问。
+3. 检查域名根目录 robots 的实际响应以及是否阻止搜索爬虫。若配置根目录规则，先检查该域名其他项目的需求；本项目不会自行覆盖它们。
+
+参考：[Google AI 搜索说明](https://developers.google.com/search/docs/appearance/ai-features)、[ProfilePage](https://developers.google.com/search/docs/appearance/structured-data/profile-page)、[Article](https://developers.google.com/search/docs/appearance/structured-data/article)、[robots.txt 位置](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt)、[OpenAI 爬虫用途](https://developers.openai.com/api/docs/bots)、[llms.txt 提案](https://llmstxt.org/)、[Open Graph](https://ogp.me/)。
 
 ## 发布状态与失败处理
 
@@ -100,3 +136,5 @@ npm run serve
 以后绑定独立域名并使用域名根目录时，更新 `origin`、将 `basePath` 改为空字符串，并同步 GitHub Pages 的域名设置。构建会统一更新页面链接、资源地址、canonical 和 hreflang。
 
 图片、字体和设计来源记录在 [ASSETS.md](../ASSETS.md)。本地的图片恢复报告、含个人磁盘路径的溯源记录和导入报告不提交到公共仓库，构建不依赖这些本地记录。
+
+如需导出源码 ZIP，运行 `python3 scripts/source-package.py`。它按公开文件白名单打包，文章只取 `content/posts.json` 登记的文件，不递归收集整个 `content/` 或 `docs/`。运行 `python3 -m unittest discover -s scripts -p 'test_*.py'` 可检查私有底稿、未发布文章、历史包和符号链接的排除边界。导出文件位于 `dist/kernel-source.zip`；白名单仅约束文件范围，新增文件的内容仍需检查。

@@ -1,4 +1,6 @@
 // Browser-only progressive enhancements. Content rendering has no JS dependency.
+import './pointer-companion.js';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('.menu-toggle');
@@ -46,18 +48,6 @@ document.querySelectorAll('[data-copy-email]').forEach(button => {
   });
 });
 
-document.querySelector('.back-to-top').addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
-});
-
-// Keep the optional reference badge from covering the footer's back-to-top button.
-const badge = document.querySelector('.framer-badge');
-if (badge && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    badge.classList.toggle('is-near-footer', entry.isIntersecting);
-  }).observe(document.querySelector('.footer-inner'));
-}
-
 if (!reduceMotion.matches && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('motion-enabled');
   const reveals = new IntersectionObserver(entries => {
@@ -93,42 +83,89 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window) {
   }, { threshold: .4 });
   document.querySelectorAll('[data-count]').forEach(el => counters.observe(el));
 
-  const glow = document.querySelector('.pointer-glow');
-  let frame = null;
-  window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => { glow.style.transform = `translate(${event.clientX - 260}px, ${event.clientY - 260}px)`; });
-  }, { passive: true });
 }
 
-// The terminal is a presentation; it never executes the displayed commands.
-async function animateTerminal() {
-  if (reduceMotion.matches) return;
-  const terminal = document.querySelector('[data-terminal]');
-  if (!terminal) return;
-  const commands = [...terminal.querySelectorAll('[data-command]')];
-  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
-  terminal.classList.add('is-typing');
-  commands.forEach(el => { el.textContent = ''; });
-  await pause(450);
-  for (const command of commands) {
-    const cursor = document.createElement('span');
-    cursor.className = 'cursor';
-    command.after(cursor);
-    for (const character of command.dataset.command) {
-      if (reduceMotion.matches) break;
-      command.textContent += character;
-      await pause(Number(terminal.dataset.speed) || 28);
+// A small, centered pointer light without position easing or a lingering trail.
+const glow = document.querySelector('.pointer-glow');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+if (glow) {
+  let frame = null;
+  const hideGlow = () => {
+    cancelAnimationFrame(frame);
+    frame = null;
+    glow.classList.remove('is-active');
+  };
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reduceMotion.matches || !finePointer.matches) {
+      hideGlow();
+      return;
     }
-    command.textContent = command.dataset.command;
-    cursor.remove();
-    command.closest('.terminal-line').classList.add('is-complete');
-    if (!reduceMotion.matches) await pause(260);
-  }
-  terminal.classList.remove('is-typing');
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      glow.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0) translate(-50%,-50%)`;
+      glow.classList.add('is-active');
+      frame = null;
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', hideGlow);
+  window.addEventListener('blur', hideGlow);
+  reduceMotion.addEventListener('change', hideGlow);
+  finePointer.addEventListener('change', hideGlow);
 }
-animateTerminal();
+
+// Commands are decorative. Contacts remain static HTML and become fully visible
+// immediately on interaction, reduced motion, or any interrupted animation.
+async function animateContactTerminal() {
+  const terminal = document.querySelector('[data-contact-terminal]');
+  if (!terminal || reduceMotion.matches) return;
+  const entries = [...terminal.querySelectorAll('[data-terminal-group]')].map(group => ({
+    group, command: group.querySelector('[data-terminal-command]'),
+  })).filter(entry => entry.command);
+  if (!entries.length) return;
+
+  let stopped = false;
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const onMotionChange = event => { if (event.matches) finish(); };
+  function finish() {
+    if (stopped) return;
+    stopped = true;
+    entries.forEach(({ group, command }) => {
+      command.textContent = command.dataset.terminalCommand;
+      command.classList.remove('is-typing');
+      group.classList.remove('is-started', 'is-complete');
+    });
+    terminal.classList.remove('is-typing');
+    terminal.removeEventListener('pointerdown', finish);
+    terminal.removeEventListener('focusin', finish);
+    reduceMotion.removeEventListener('change', onMotionChange);
+  }
+  terminal.addEventListener('pointerdown', finish, { once: true });
+  terminal.addEventListener('focusin', finish, { once: true });
+  reduceMotion.addEventListener('change', onMotionChange);
+
+  try {
+    terminal.classList.add('is-typing');
+    entries.forEach(({ command }) => { command.textContent = ''; });
+    await pause(100);
+    for (const { group, command } of entries) {
+      if (stopped) return;
+      group.classList.add('is-started');
+      command.classList.add('is-typing');
+      for (const character of command.dataset.terminalCommand) {
+        if (stopped) return;
+        command.textContent += character;
+        await pause(24);
+      }
+      if (stopped) return;
+      command.classList.remove('is-typing');
+      group.classList.add('is-complete');
+      await pause(100);
+    }
+  } finally {
+    finish();
+  }
+}
+animateContactTerminal();
 
 // A live preference change should immediately reveal all page content.
 reduceMotion.addEventListener('change', event => {

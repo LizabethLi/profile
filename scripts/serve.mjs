@@ -5,8 +5,14 @@ import { basePath, stripBasePath } from '../src/paths.js';
 
 const root = resolve(new URL('../dist', import.meta.url).pathname);
 const port = Number(process.env.PORT || 3000);
+if (!Number.isInteger(port) || port < 0 || port > 65535) {
+  console.error('PORT must be an integer between 0 and 65535.');
+  process.exit(1);
+}
+let candidatePort = port;
+const lastPort = Math.min(port + 20, 65535);
 const types = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.woff2':'font/woff2','.zip':'application/zip','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8' };
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     const pathname = decodeURIComponent(url.pathname);
@@ -22,4 +28,30 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { 'Content-Type':'text/html; charset=utf-8' }).end(await readFile(resolve(root, '404.html')));
   }
-}).listen(port, '127.0.0.1', () => console.log(`Portfolio: http://localhost:${port}${basePath}/`));
+});
+
+server.on('error', error => {
+  if (error.code === 'EADDRINUSE' && candidatePort < lastPort) {
+    console.log(`Port ${candidatePort} is busy; trying ${candidatePort + 1}...`);
+    candidatePort += 1;
+    server.listen(candidatePort, '127.0.0.1');
+    return;
+  }
+  if (error.code === 'EADDRINUSE') {
+    console.error(`Ports ${port}–${lastPort} are busy. Choose another starting port, for example: PORT=4000 npm run serve`);
+  } else if (error.code === 'EPERM' || error.code === 'EACCES') {
+    console.error(`Cannot start the preview: this environment does not allow listening on 127.0.0.1:${candidatePort}. Run npm run serve in your Mac's Terminal.`);
+  } else {
+    console.error(`Cannot start the preview: ${error.message}`);
+  }
+  process.exitCode = 1;
+});
+
+server.on('listening', () => {
+  const activePort = server.address().port;
+  console.log(`中文预览: http://127.0.0.1:${activePort}${basePath}/zh/`);
+  console.log(`English: http://127.0.0.1:${activePort}${basePath}/en/`);
+  console.log('Keep this terminal open while previewing. Press Ctrl+C to stop.');
+});
+
+server.listen(candidatePort, '127.0.0.1');

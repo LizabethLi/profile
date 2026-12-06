@@ -1,4 +1,5 @@
 import { site } from './content.js';
+import { zhSystems, zhProjects } from './showcase.js';
 
 // Chinese copy shares identity, links, assets and optional features with English.
 // Keep both language files in sync when editing personal facts or achievements.
@@ -7,29 +8,17 @@ export const zhSite = {
   lang: 'zh-CN',
   locale: 'zh',
   title: 'Lizabeth Li — AI 系统架构师与技术负责人',
-  description: 'Lizabeth Li，AI 系统架构师与技术负责人。经验涵盖数十亿节点、千亿级边的知识图谱、大规模智能风控、企业级 Agent 与 Agent Harness。',
+  description: 'Lizabeth Li，AI 系统架构师与技术负责人。经验涵盖十几亿节点、千亿级边的资金关系图、大规模智能风控、企业级 Agent 与 Agent Harness。',
   profile: {
     ...site.profile,
     availability: 'AI 系统架构师与技术负责人',
     shortAvailability: '中国上海',
-    intro: '我设计并亲自构建生产级 AI 系统，经验涵盖数十亿节点、千亿级边的知识图谱、大规模智能风控与企业级 Agent。我专注于 Agent Harness 与执行架构，在可靠性、延迟和成本的实际约束下，将检索、任务编排与评估整合到系统设计与实现中。',
+    intro: '我设计并亲自构建生产级 AI 系统，经验涵盖十几亿节点、千亿级边的资金关系图、大规模智能风控与企业级 Agent。我专注于 Agent Harness 与执行架构，在可靠性、延迟和成本的实际约束下，将检索、任务编排与评估整合到系统设计与实现中。',
   },
   navigation: site.navigation.map(item => ({
     ...item,
-    label: ({ writing: '文章', resume: '履历', skills: '技能', contact: '联系', projects: '项目' })[item.id] || item.label,
+    label: ({ systems: '项目', writing: '博客', resume: '履历', projects: '开源作品' })[item.id] || item.label,
   })),
-  terminal: {
-    ...site.terminal,
-    lines: site.terminal.lines.map((line, index) => ({
-      ...line,
-      output: [
-        'lizabeth li (liz) · AI 系统架构师',
-        'Agent Harness · 执行架构 · 评估',
-        'Python · FastAPI · Next.js · AWS',
-        'Research AI+ · RTE',
-      ][index] || line.output,
-    })),
-  },
   activity: {
     ...site.activity,
     label: '// 活跃记录',
@@ -127,17 +116,13 @@ export const zhSite = {
     label: '// 文章',
     title: '精选文章。',
     description: '关于 AI 研究、Agent 工程与产品实践的精选文章。',
-    heroLinkLabel: '阅读我的文章',
   },
-  projects: {
-    ...site.projects,
-    label: '// 项目',
-    title: '我公开构建的项目',
-  },
+  systems: zhSystems,
+  projects: zhProjects,
   skills: {
     ...site.skills,
     label: '// 技能',
-    title: '支撑工作的技术与能力。',
+    title: '技术与能力',
     groups: [
       { ...site.skills.groups[0], name: '生成式 AI 与检索', items: ['Agentic AI', 'RAG 与混合检索', '智能搜索', 'Elasticsearch', 'Harness 工程', '大语言模型评估', '人机协同 AI'] },
       { ...site.skills.groups[1], name: '机器学习', items: ['自然语言处理', '知识图谱', '图机器学习', '深度学习', '推荐系统', '预测建模'] },
@@ -147,9 +132,8 @@ export const zhSite = {
   },
   contact: {
     ...site.contact,
-    label: '// 联系',
-    title: '一起构建有用的 AI。',
-    description: '欢迎就 AI 工程、研究、技术写作与社区合作联系我。',
+    panelTitle: '联系我',
+    emailLabel: '邮箱',
     wechat: {
       ...site.contact.wechat,
       label: '微信公众号',
@@ -160,15 +144,9 @@ export const zhSite = {
     },
   },
   socials: site.socials.map(social => ({ ...social, label: social.label === 'RedNote' ? '小红书' : social.label })),
-  footer: {
-    ...site.footer,
-    credit: '基于 MS JALAL 设计的 Kernel 模板',
-    templateLabel: '原始模板',
-  },
   ui: {
     ...site.ui,
     copyLabel: '复制邮箱',
     copiedLabel: '已复制',
-    hireLabel: '联系我',
   },
 };

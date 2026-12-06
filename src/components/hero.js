@@ -8,17 +8,31 @@ export function Hero(site) {
         <div class="identity" data-reveal>${site.profile.avatar ? `<img class="avatar" src="${link(site.profile.avatar)}" alt="${escape(site.profile.name)}" width="56" height="56" fetchpriority="high">` : `<span class="avatar initials-avatar" aria-hidden="true">${escape(site.profile.initials)}</span>`}<span class="status-pill mono">${escape(site.profile.availability)}</span></div>
         <h1 id="hero-title" data-reveal style="--delay:80ms">${escape(site.profile.name)}</h1>
         <p class="hero-intro" data-reveal style="--delay:160ms">${escape(site.profile.intro)}</p>
-        <div class="hero-actions" data-reveal style="--delay:240ms">${site.writing.items.length ? `<a class="hero-writing-link" href="#writing">${escape(site.writing.heroLinkLabel)}</a>` : ''}${copyButton(site)}</div>
       </div>
-      <div class="terminal" data-reveal style="--delay:180ms" data-terminal data-speed="${Number(site.terminal.typingSpeed)}" role="img" aria-label="${messages(site.locale).terminal}: ${escape(site.terminal.lines.map(l => `${l.command}: ${l.output}`).join('. '))}">
-        <div class="terminal-bar" aria-hidden="true"><span class="window-dot red"></span><span class="window-dot yellow"></span><span class="window-dot green"></span><span class="terminal-title">${escape(site.terminal.title)}</span></div>
-        <div class="terminal-body" aria-hidden="true">
-          ${site.terminal.lines.map(line => `<div class="terminal-line"><div class="terminal-command"><span class="prompt">$</span> <span data-command="${escape(line.command)}">${escape(line.command)}</span></div><p class="terminal-output">${escape(line.output)}</p></div>`).join('')}
-          <div class="terminal-ready"><span class="prompt">$</span> <span class="cursor"></span></div>
-        </div>
-      </div>
+      ${ContactPanel(site)}
     </div></div>
   </section>`;
+}
+
+function ContactPanel(site) {
+  const data = site.contact;
+  const wechat = data.wechat;
+  return `<aside class="terminal contact-terminal" id="connect" aria-labelledby="connect-title" data-contact-terminal>
+    <div class="terminal-bar" aria-hidden="true"><span class="window-dot red"></span><span class="window-dot yellow"></span><span class="window-dot green"></span><span class="terminal-title">~/liz/contact — zsh</span></div>
+    <h2 class="sr-only" id="connect-title">${escape(data.panelTitle)}</h2>
+    <div class="contact-terminal-body">
+      <div class="terminal-group" data-terminal-group>
+        <p class="terminal-command" aria-hidden="true"><span class="prompt">$</span> <span data-terminal-command="cat email.txt">cat email.txt</span></p>
+        <div class="terminal-output"><span class="sr-only">${escape(data.emailLabel)}</span><div class="contact-terminal-email"><a href="${link(`mailto:${site.profile.email}`)}">${escape(site.profile.email)}</a>${copyButton(site, 'terminal-copy', { iconOnly: true })}</div></div>
+      </div>
+      <div class="terminal-group" data-terminal-group>
+        <p class="terminal-command" aria-hidden="true"><span class="prompt">$</span> <span data-terminal-command="cat socials.txt">cat socials.txt</span></p>
+        <div class="terminal-output contact-terminal-socials">${site.socials.map(social => `<a href="${link(social.href)}" target="_blank" rel="noopener noreferrer">${escape(social.label)} <span aria-hidden="true">↗</span></a>`).join('')}</div>
+      </div>
+      ${wechat ? `<div class="terminal-group" data-terminal-group><p class="terminal-command" aria-hidden="true"><span class="prompt">$</span> <span data-terminal-command="cat wechat.md">cat wechat.md</span></p><div class="terminal-output contact-terminal-wechat"><div class="wechat-details"><p class="wechat-label">${escape(wechat.label)}</p><p class="wechat-name">${escape(wechat.name)}</p><p class="wechat-hint">${escape(wechat.hint)}</p></div>${wechat.qrImage ? `<a class="wechat-qr" href="${link(wechat.qrImage)}" target="_blank" rel="noopener noreferrer" title="${escape(wechat.qrLabel)}" aria-label="${escape(wechat.qrAlt)} · ${messages(site.locale).openImage}"><img src="${link(wechat.qrImage)}" alt="${escape(wechat.qrAlt)}" width="430" height="430" decoding="async"></a>` : ''}</div></div>` : ''}
+      <div class="terminal-ready" aria-hidden="true"><span class="prompt">$</span> <span class="terminal-caret"></span></div>
+    </div>
+  </aside>`;
 }
 
 export function Stats(site) {

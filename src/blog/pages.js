@@ -2,6 +2,7 @@ import { escape, link } from '../components/shared.js';
 import { PageShell } from '../page.js';
 import { PostDate, PostCard } from './cards.js';
 import { messages, format, localePath } from '../locales.js';
+import { archiveStructuredData, articleStructuredData } from '../seo.js';
 
 export function renderArchive(site, posts, options = {}) {
   const t = messages(site.locale);
@@ -17,7 +18,8 @@ export function renderArchive(site, posts, options = {}) {
   </div></section>`;
   return PageShell(site, content, {
     home: false, title: `${t.writing} — ${site.profile.name} (Liz)`,
-    description: t.archiveDescription, path: localePath('/writing/', site.locale), ...options,
+    description: t.archiveDescription, path: localePath('/writing/', site.locale),
+    structuredData: archiveStructuredData(site, posts, `${t.writing} — ${site.profile.name} (Liz)`, t.archiveDescription), ...options,
   });
 }
 
@@ -34,12 +36,7 @@ export function renderArticle(site, post, options = {}) {
       <footer class="article-end"><div class="article-end-actions"><a class="hire-button" href="${archive}">${t.viewAll}</a><a href="${link(post.href + 'source.md')}" download="${escape(post.slug)}.${site.locale}.md">${t.download}</a></div></footer>
     </div><aside class="article-sidebar">${toc}<a class="sidebar-back" href="${archive}">${t.backArchive}</a></aside></div>
   </div></article>`;
-  const structuredData = {
-    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title,
-    description: post.summary, inLanguage: site.lang, author: { '@type': 'Person', name: site.profile.name, alternateName: 'Liz' },
-    mainEntityOfPage: site.origin + post.href, ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
-    ...(site.locale === 'en' ? { translationOfWork: { '@type': 'BlogPosting', url: site.origin + localePath(post.href, 'zh'), inLanguage: 'zh-CN' } } : {}),
-  };
+  const structuredData = articleStructuredData(site, post);
   return PageShell(site, content, {
     home: false, title: `${post.title} — Liz`, description: post.summary,
     path: post.href, type: 'article', publishedAt: post.publishedAt, structuredData, ...options,

@@ -6,6 +6,7 @@ import { loadPosts } from '../src/blog/posts.js';
 import { renderArchive, renderArticle } from '../src/blog/pages.js';
 import { escape, link } from '../src/components/shared.js';
 import { sitePath, stripBasePath } from '../src/paths.js';
+import { renderProfileMarkdown, renderArchiveMarkdown, renderAgentIndex } from '../src/agent-content.js';
 
 // Load both languages first so an incomplete translation cannot replace a build.
 const [englishPosts, chinesePosts] = await Promise.all([loadPosts('en'), loadPosts('zh')]);
@@ -14,7 +15,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(new URL('styles/', dist), { recursive: true });
 await cp(new URL('../public/', import.meta.url), dist, { recursive: true });
 await cp(new URL('../src/styles/', import.meta.url), new URL('styles/', dist), { recursive: true });
-for (const name of ['interactions.js', 'blog.js', 'language.js']) await cp(new URL(`../src/${name}`, import.meta.url), new URL(name, dist));
+for (const name of ['interactions.js', 'pointer-companion.js', 'blog.js', 'language.js']) await cp(new URL(`../src/${name}`, import.meta.url), new URL(name, dist));
 async function page(path, html, markdown) {
   const directory = new URL(stripBasePath(path).replace(/^\//, ''), dist);
   await mkdir(directory, { recursive: true });
@@ -23,8 +24,8 @@ async function page(path, html, markdown) {
 }
 for (const [base, posts] of [[site, englishPosts], [zhSite, chinesePosts]]) {
   const content = { ...base, writing: { ...base.writing, items: posts } };
-  await page(`/${base.locale}/`, renderPage(content));
-  await page(`/${base.locale}/writing/`, renderArchive(content, posts));
+  await page(`/${base.locale}/`, renderPage(content), renderProfileMarkdown(content, posts));
+  await page(`/${base.locale}/writing/`, renderArchive(content, posts), renderArchiveMarkdown(content, posts));
   for (const post of posts) await page(post.href, renderArticle(content, post), post.original);
   // Keep old bookmarks usable. Without JavaScript these render complete English.
   if (base.locale === 'en') {
@@ -34,11 +35,14 @@ for (const [base, posts] of [[site, englishPosts], [zhSite, chinesePosts]]) {
     for (const post of posts) await page(`/writing/${post.slug}/`, renderArticle(content, post, alias), post.original);
   }
 }
+await writeFile(new URL('llms.txt', dist), renderAgentIndex(site, zhSite, englishPosts, chinesePosts));
 const canonicalUrls = [[site, englishPosts], [zhSite, chinesePosts]].flatMap(([base, posts]) =>
   [`/${base.locale}/`, `/${base.locale}/writing/`, ...posts.map(post => post.href)]
     .map(path => base.origin + sitePath(path)));
 await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalUrls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
-await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}${sitePath('/sitemap.xml')}\n`);
+// This project file is only an effective robots policy when hosted at /robots.txt.
+// At /profile/robots.txt it is informational; it cannot configure the host root.
+await writeFile(new URL('robots.txt', dist), `# Crawlers read robots.txt at the host root, not a project subdirectory.\n${site.basePath ? `# At ${sitePath('/robots.txt')} this file does not configure the host-root policy.\n` : ''}User-agent: *\nAllow: /\n\nSitemap: ${site.origin}${sitePath('/sitemap.xml')}\n`);
 await writeFile(new URL('.nojekyll', dist), '');
 await writeFile(new URL('../content/import-report.json', import.meta.url), JSON.stringify({
   articleCount: chinesePosts.length,

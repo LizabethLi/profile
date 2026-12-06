@@ -12,3 +12,11 @@ IMAGE-RECOVERY.md
 content/recovered-assets.json
 content/publication-sources.json
 content/import-report.json
+.gstack/
+
+# Local Git checkpoint archives are not website source.
+*.bundle
+
+# Private working notes and superseded histories must never be published.
+.private/
+docs/PROJECT-SHOWCASE-DRAFT.md

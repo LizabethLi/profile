@@ -4,12 +4,13 @@
  * Run `npm run build` after editing. No dependencies need to be installed.
  */
 import { basePath } from './paths.js';
+import { systems, projects } from './showcase.js';
 
 export const site = {
   lang: 'en',
   locale: 'en',
   title: 'Lizabeth Li — AI Systems Architect & Technical Lead',
-  description: 'Lizabeth Li, AI Systems Architect & Technical Lead. Experience in massive knowledge graphs, risk intelligence, enterprise agents and agent harnesses.',
+  description: 'Lizabeth Li, AI Systems Architect & Technical Lead. Experience in large-scale payment graphs, risk intelligence, enterprise agents and agent harnesses.',
   origin: 'https://lizabethli.github.io',
   basePath,
   profile: {
@@ -20,24 +21,14 @@ export const site = {
     initials: 'LL',
     availability: 'AI Systems Architect & Technical Lead',
     shortAvailability: 'Shanghai, China',
-    intro: 'I architect and build production AI systems. My experience spans knowledge graphs with billions of nodes and roughly 100 billion edges, large-scale risk intelligence, and enterprise agents. My focus is agent harnesses and execution architecture—bringing retrieval, orchestration, and evaluation together under real-world constraints on reliability, latency, and cost.',
+    intro: 'I architect and build production AI systems. My experience spans payment graphs with over a billion nodes and roughly 100 billion edges, large-scale risk intelligence, and enterprise agents. My focus is agent harnesses and execution architecture—bringing retrieval, orchestration, and evaluation together under real-world constraints on reliability, latency, and cost.',
   },
   navigation: [
-    { id: 'writing', label: 'Writing' }, // Appears when articles are added.
     { id: 'resume', label: 'Resume' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'systems', label: 'Work' },
+    { id: 'writing', label: 'Writing' },
+    { id: 'projects', label: 'Open source' },
   ],
-  terminal: {
-    title: '~/liz — zsh',
-    typingSpeed: 28,
-    lines: [
-      { command: 'whoami', output: 'lizabeth li (liz) · AI systems architect' },
-      { command: 'cat focus.txt', output: 'Agent harnesses · Execution · Evaluation' },
-      { command: 'cat stack.txt', output: 'Python · FastAPI · Next.js · AWS' },
-      { command: 'cat community.txt', output: 'Research AI+ · RTE' },
-    ],
-  },
   // Optional template components remain reusable. Add verified data to enable.
   stats: [],
   activity: {
@@ -116,7 +107,6 @@ export const site = {
   writing: {
     label: '// WRITING', title: 'Writing highlights.',
     description: 'Selected writing on AI research, Agent engineering and building products.',
-    heroLinkLabel: 'Read my writing',
     // Pin homepage highlights in this order. The full archive keeps date order.
     featuredSlugs: [
       'research-scaling-to-rsi',
@@ -129,12 +119,10 @@ export const site = {
     // publishedAt uses YYYY-MM-DD; null stays visibly undated and sorts last.
     items: [],
   },
-  projects: {
-    label: '// PROJECTS', title: 'Things I’ve built in the open',
-    items: [], // Add your own projects; original template examples are removed.
-  },
+  systems,
+  projects,
   skills: {
-    label: '// SKILLS', title: 'The tools behind the work.',
+    label: '// SKILLS', title: 'Technical skills',
     groups: [
       { name: 'GenAI & Retrieval', items: ['Agentic AI', 'RAG & hybrid retrieval', 'Intelligent search', 'Elasticsearch', 'Harness engineering', 'LLM evaluation', 'Human-in-the-loop AI'] },
       { name: 'Machine Learning', items: ['NLP', 'Knowledge graphs', 'Graph ML', 'Deep learning', 'Recommendation systems', 'Predictive modeling'] },
@@ -143,8 +131,8 @@ export const site = {
     ],
   },
   contact: {
-    label: '// CONTACT', title: 'Let’s build useful AI.',
-    description: 'Get in touch about AI engineering, research, technical writing or community collaborations.',
+    panelTitle: 'Let’s connect.',
+    emailLabel: 'Email',
     wechat: {
       label: 'WeChat publication',
       name: 'Liz’s AI Iced Americano',
@@ -155,17 +143,14 @@ export const site = {
     },
   },
   socials: [
-    { label: 'GitHub', href: 'https://github.com/LizabethLi?tab=repositories' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/qiongzhuli/' },
+    { label: 'GitHub', href: 'https://github.com/LizabethLi?tab=repositories' },
     { label: 'RedNote', href: 'https://xhslink.cn/o/2I9ecClBarf' },
   ],
   footer: {
-    year: '2026', credit: 'Based on Kernel by MS JALAL',
-    templateLink: 'https://msjalal-kernel.framer.website/',
-    templateLabel: 'Original template',
+    year: '2026',
   },
   ui: {
-    copyLabel: 'Copy email', copiedLabel: 'Copied!', hireLabel: 'Get in touch',
-    showOriginalFramerBadge: false,
+    copyLabel: 'Copy email', copiedLabel: 'Copied!',
   },
 };
