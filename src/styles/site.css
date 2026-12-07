@@ -90,32 +90,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 [data-terminal-command].is-typing::after{content:'';margin-left:2px}
 .terminal-ready{min-height:22px;line-height:22px}
 .terminal-follow{border-top:1px solid #ffffff20;padding-top:6px}
-.terminal-follow>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;flex-wrap:wrap}
-.terminal-follow>summary::-webkit-details-marker{display:none}
-.terminal-follow>summary:focus-visible{outline:2px solid #b9b0ff;outline-offset:4px;border-radius:4px}
+.follow-copy{width:100%;min-height:44px;gap:8px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;text-align:left;text-decoration:none;flex-wrap:wrap}
+.follow-copy:not([hidden]){display:flex;align-items:center}
+.follow-copy:hover{background:#ffffff08}
+.follow-copy:hover .follow-title{color:#ecedf1}
+.follow-copy:focus-visible{outline:2px solid #b9b0ff;outline-offset:4px}
 .follow-command{color:#ecedf1;font-size:12px}
-.follow-title{color:#b9b0ff;font-size:11px;margin-left:auto}
-.follow-plus{color:#b9b0ff;font-size:16px;line-height:1}
-.terminal-follow[open] .follow-plus{transform:rotate(45deg)}
-.follow-content{display:flex;flex-direction:column;gap:12px;padding-block:8px;font-size:12px;color:#bfc2ce}
-.follow-instructions{box-sizing:border-box;width:100%;max-width:100%;resize:vertical;min-height:120px;padding:12px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff08;color:#ecedf1;font:12px/1.6 var(--font-mono)}
-.follow-instructions:focus-visible{outline:2px solid #b9b0ff;outline-offset:2px}
-.follow-copy{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #b9b0ff70;border-radius:8px;background:#8c80ff20;color:#ece8ff;font-size:12px}
-.follow-copy:hover{background:#8c80ff40}
-.follow-links{display:flex;flex-wrap:wrap;gap:4px 16px}
-.follow-links a{display:inline-flex;align-items:center;min-height:36px;color:#b9b0ff;text-decoration:underline;text-underline-offset:4px}
-.follow-links a:hover{color:#fff}
-.follow-status{min-height:1.6em}
+.follow-title{flex:1;color:#b9b0ff;font-size:11px;text-align:right}
+.follow-copy.is-copied .copy-icon{display:none}
+.follow-copy.is-copied .check-icon{display:block;color:#6ee7b7}
 .contact-terminal.is-typing .terminal-ready{opacity:0}
 .contact-terminal:not(.is-typing) .terminal-caret{animation:terminal-blink 1s steps(1,end) 3}
 @keyframes terminal-blink{50%{opacity:0}}
-.contact-terminal-email{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.contact-terminal-email>a{min-width:0;font-size:15px;font-weight:500;line-height:1.5;padding-block:8px;overflow-wrap:anywhere}
-.contact-terminal-email>a:hover{color:#a99fff;text-decoration:underline;text-underline-offset:4px}
-.terminal-copy{width:44px;height:44px;padding:0;flex:none;border:1px solid #ffffff26;background:#ffffff0a;color:#ecedf1;border-radius:10px}
-.terminal-copy:hover{background:#8c80ff;color:#0f1115}
-.contact-terminal-socials{display:flex;flex-wrap:wrap;gap:4px 18px}
-.contact-terminal-socials a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 0;color:#b9b0ff;text-decoration:underline;text-decoration-color:#b9b0ff55;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.contact-terminal-socials{display:flex;flex-wrap:wrap;gap:4px 14px}
+.contact-terminal-socials a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 0;white-space:nowrap;color:#b9b0ff;text-decoration:underline;text-decoration-color:#b9b0ff55;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
 .contact-terminal-socials a:hover{color:#ecedf1;text-decoration-color:currentColor}
 .contact-terminal a:focus-visible,.contact-terminal button:focus-visible{outline-color:#a99fff}
 .contact-terminal-wechat{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px}
@@ -312,7 +300,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   .system-card{padding:20px}
   .system-card h3{font-size:21px}
   .contact-terminal-body{padding:20px}
-  .contact-terminal-email>a{font-size:14px}
   .projects .section-inner{padding-bottom:40px}
 }
 @media (width < 370px){

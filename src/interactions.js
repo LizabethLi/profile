@@ -29,21 +29,29 @@ const copyTimers = new WeakMap();
 document.querySelectorAll('[data-copy-follow]').forEach(button => {
   const field = document.querySelector('#follow-instructions');
   const status = document.querySelector('#follow-status');
-  if (!field || !status) return;
+  const label = button.querySelector('.follow-title');
+  const guide = document.querySelector('[data-follow-guide]');
+  if (!field || !status || !label || !guide) return;
+  button.hidden = false;
+  guide.hidden = true;
   button.addEventListener('click', async () => {
+    clearTimeout(copyTimers.get(button));
+    button.classList.remove('is-copied');
+    label.textContent = button.dataset.copyLabel;
+    status.textContent = '';
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(field.value);
-      button.querySelector('span').textContent = button.dataset.copiedLabel;
+      button.classList.add('is-copied');
+      label.textContent = button.dataset.copiedLabel;
       status.textContent = button.dataset.success;
-      clearTimeout(copyTimers.get(button));
       copyTimers.set(button, setTimeout(() => {
-        button.querySelector('span').textContent = button.dataset.copyLabel;
+        button.classList.remove('is-copied');
+        label.textContent = button.dataset.copyLabel;
         status.textContent = '';
       }, 2500));
     } catch {
-      field.focus();
-      field.select();
+      window.prompt(button.dataset.fallback, field.value);
       status.textContent = button.dataset.fallback;
     }
   });

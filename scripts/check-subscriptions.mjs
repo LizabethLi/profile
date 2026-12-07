@@ -52,7 +52,7 @@ export async function checkSubscriptions(root, localized) {
     for (const url of Object.values(followLinks(site))) {
       const pathname = new URL(url).pathname;
       await access(resolve(root, '.' + stripBasePath(pathname)));
-      assert(home.includes(`href="${pathname}"`), 'Visible feed links work on the local preview as well as GitHub Pages');
+      assert(guide.includes(url), 'The subscription guide lists every profile and feed endpoint');
     }
     exported.push(JSON.stringify(profile), JSON.stringify(feed), rss, guide);
   }

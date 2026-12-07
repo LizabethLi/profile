@@ -11,13 +11,13 @@ export const followLabels = locale => locale === 'zh' ? {
   hint: '复制给支持联网和定时任务的 Agent。首次记录当前内容，之后只提醒新增或修改；定时检查由你的 Agent 执行。',
   instructions: '给 Agent 的订阅说明', copy: '复制订阅说明', copied: '已复制',
   success: '订阅说明已复制。请粘贴到你的 Agent 中完成设置。',
-  fallback: '已选中订阅说明，请手动复制。', links: '资料与订阅源', profile: '个人资料 JSON', guide: '使用说明',
+  fallback: '浏览器未允许自动复制，请复制下方指令并粘贴到你的 Agent。', links: '资料与订阅源', profile: '个人资料 JSON', guide: '使用说明',
 } : {
   title: 'Follow with your agent',
   hint: 'Paste into an agent with web access and scheduled tasks. Save the current content first, then check for new or changed items. Your agent runs the schedule.',
   instructions: 'Subscription instructions for your agent', copy: 'Copy instructions', copied: 'Copied',
   success: 'Instructions copied. Paste them into your agent to finish setup.',
-  fallback: 'Instructions selected. Copy the text manually.', links: 'Profile and feeds', profile: 'Profile JSON', guide: 'Guide',
+  fallback: 'Automatic copying is unavailable. Copy these instructions and paste them into your agent.', links: 'Profile and feeds', profile: 'Profile JSON', guide: 'Guide',
 };
 
 export function followPrompt(site) {
