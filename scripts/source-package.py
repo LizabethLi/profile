@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT_FILES = (
     'package.json', 'README.md', 'ASSETS.md', 'PUBLICATION-SOURCES.md',
     '.gitignore', '.github/workflows/deploy-pages.yml', 'docs/MAINTENANCE.md',
-    'content/posts.json', 'content/assets.json', 'public/favicon.svg',
+    'content/posts.json', 'content/assets.json', 'content/updates.json', 'public/favicon.svg',
 )
 PUBLIC_TREES = {
     'src': {'.js', '.css'},

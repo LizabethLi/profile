@@ -26,6 +26,28 @@ document.addEventListener('click', event => { if (!header.contains(event.target)
 mobile.addEventListener('change', () => closeMenu());
 
 const copyTimers = new WeakMap();
+document.querySelectorAll('[data-copy-follow]').forEach(button => {
+  const field = document.querySelector('#follow-instructions');
+  const status = document.querySelector('#follow-status');
+  if (!field || !status) return;
+  button.addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(field.value);
+      button.querySelector('span').textContent = button.dataset.copiedLabel;
+      status.textContent = button.dataset.success;
+      clearTimeout(copyTimers.get(button));
+      copyTimers.set(button, setTimeout(() => {
+        button.querySelector('span').textContent = button.dataset.copyLabel;
+        status.textContent = '';
+      }, 2500));
+    } catch {
+      field.focus();
+      field.select();
+      status.textContent = button.dataset.fallback;
+    }
+  });
+});
 document.querySelectorAll('[data-copy-email]').forEach(button => {
   button.addEventListener('click', async () => {
     const email = button.dataset.copyEmail;

@@ -5,6 +5,7 @@
   "type": "module",
   "description": "An editable, dependency-free recreation of the Kernel developer portfolio.",
   "scripts": {
+    "updates": "node scripts/update-feeds.mjs",
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "serve": "node scripts/serve.mjs"

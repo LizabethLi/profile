@@ -1,4 +1,4 @@
-import { mkdir, cp, writeFile, rm } from 'node:fs/promises';
+import { mkdir, cp, writeFile, readFile, rm } from 'node:fs/promises';
 import { site } from '../src/content.js';
 import { zhSite } from '../src/content.zh.js';
 import { renderPage } from '../src/page.js';
@@ -7,9 +7,14 @@ import { renderArchive, renderArticle } from '../src/blog/pages.js';
 import { escape, link } from '../src/components/shared.js';
 import { sitePath, stripBasePath } from '../src/paths.js';
 import { renderProfileMarkdown, renderArchiveMarkdown, renderAgentIndex } from '../src/agent-content.js';
+import { publicRecords, requireCurrentUpdates, subscriptionOutputs } from '../src/subscriptions.js';
+import { followGuide } from '../src/follow.js';
 
 // Load both languages first so an incomplete translation cannot replace a build.
 const [englishPosts, chinesePosts] = await Promise.all([loadPosts('en'), loadPosts('zh')]);
+const records = [[site, englishPosts], [zhSite, chinesePosts]].flatMap(([base, posts]) => publicRecords(base, posts));
+const updates = JSON.parse(await readFile(new URL('../content/updates.json', import.meta.url), 'utf8'));
+requireCurrentUpdates(records, updates);
 const dist = new URL('../dist/', import.meta.url);
 await rm(dist, { recursive: true, force: true });
 await mkdir(new URL('styles/', dist), { recursive: true });
@@ -26,6 +31,10 @@ for (const [base, posts] of [[site, englishPosts], [zhSite, chinesePosts]]) {
   const content = { ...base, writing: { ...base.writing, items: posts } };
   await page(`/${base.locale}/`, renderPage(content), renderProfileMarkdown(content, posts));
   await page(`/${base.locale}/writing/`, renderArchive(content, posts), renderArchiveMarkdown(content, posts));
+  const subscription = subscriptionOutputs(base, records, updates);
+  for (const [name, value] of [['profile.json', JSON.stringify(subscription.profile, null, 2) + '\n'], ['feed.json', JSON.stringify(subscription.feed, null, 2) + '\n'], ['feed.xml', subscription.rss], ['follow.md', followGuide(base)]]) {
+    await writeFile(new URL(`${base.locale}/${name}`, dist), value);
+  }
   for (const post of posts) await page(post.href, renderArticle(content, post), post.original);
   // Keep old bookmarks usable. Without JavaScript these render complete English.
   if (base.locale === 'en') {

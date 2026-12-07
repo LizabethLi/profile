@@ -89,6 +89,8 @@ npm run check
 npm run serve
 ```
 
+如果修改了履历、项目或文章正文，先运行 `npm run updates`，再执行上述构建命令，并将生成的 `content/updates.json` 与内容一起提交。只有样式或交互变化时无需更新订阅记录。
+
 预览服务默认从 3000 端口开始；被占用时自动尝试后续端口，最多尝试到 3020。以终端成功启动后打印的中文或英文地址为准，例如 `http://127.0.0.1:3001/profile/zh/`，不要继续使用旧的预览链接。预览期间保持终端窗口打开，按 Ctrl+C 停止。需要指定起始端口时可用 `PORT=4000 npm run serve`。修改源文件后重新构建，再刷新页面。
 
 检查覆盖中英文页面、项目路径、文章正文、语言切换、图片和字体、原文链接、Markdown 下载、站点地图及安全 Markdown 渲染。页面布局和交互仍需在浏览器中查看。
@@ -115,6 +117,35 @@ SEO/GEO 的首轮修改只影响 HTML 的 `<head>`、结构化数据和独立文
 3. 检查域名根目录 robots 的实际响应以及是否阻止搜索爬虫。若配置根目录规则，先检查该域名其他项目的需求；本项目不会自行覆盖它们。
 
 参考：[Google AI 搜索说明](https://developers.google.com/search/docs/appearance/ai-features)、[ProfilePage](https://developers.google.com/search/docs/appearance/structured-data/profile-page)、[Article](https://developers.google.com/search/docs/appearance/structured-data/article)、[robots.txt 位置](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt)、[OpenAI 爬虫用途](https://developers.openai.com/api/docs/bots)、[llms.txt 提案](https://llmstxt.org/)、[Open Graph](https://ogp.me/)。
+
+## Agent 资料与订阅
+
+所有订阅文件均在构建时生成，由 GitHub Pages 静态托管，不需要额外服务器、数据库、账号或 API key。订阅端自己运行定时任务并保存已处理的通知 ID；本站不接收订阅注册或主动推送。
+
+每种语言分别提供以下文件（以中文为例，英文将 `zh` 替换为 `en`）：
+
+- `/profile/zh/profile.json`：自定义 schema_version 1，包含公开履历、职责与成果、开源作品、文章目录和原文/Markdown 链接。它是完整当前目录，可按字段筛选，不是服务端搜索接口。
+- `/profile/zh/feed.json`：标准 JSON Feed 1.1。
+- `/profile/zh/feed.xml`：RSS 2.0，与 JSON Feed 包含相同通知。
+- `/profile/zh/follow.md`：订阅说明、字段含义与可复制的 Agent 指令。
+
+首页右侧终端的 `cat follow.md` 可以展开上述入口和复制说明。页面 `<head>`、`llms.txt` 与履历 Markdown 均声明订阅源，方便机器发现。中英文代表对应内容，订阅者选择一种即可。
+
+内容与版本维护：
+
+```sh
+npm run updates
+npm run build
+npm run check
+```
+
+`npm run updates` 只读取现有公开资料及已登记文章。`content/updates.json` 保存内容/字段指纹、版本号与观测时间，不保存历史正文。无内容变化时该命令不写文件。更新职责、成果或文章正文会提升对应资源的版本；CSS、鼠标挂件、排版及单纯重建不产生通知。提交内容时一并提交此 JSON；CI 的构建会拒绝与内容不一致的版本记录，避免用构建时间伪造更新时间。
+
+每个通知 ID 对应某条内容的某一版本，稳定资源 ID 位于 `_profile.resource_id`。RSS 与 JSON Feed 都保留每条资源的最新通知，不承诺提供完整变更历史。首次订阅应保存当前 ID 作为基线，之后定期读取并只处理新 ID。内容删除后从当前目录与订阅源移除；消费端应以 `profile.json` 为准清理旧缓存。保留的版本计数可以识别之后的重新加入或恢复旧内容。
+
+`date_published` 表示该通知版本被记录到订阅源的时间，初始记录明确标记 `baseline`。文章原始发表日期在 `_profile.original_published_date`，未知则不填；不能将首次建立订阅的日期解释为文章首发日期。
+
+`npm run check` 包括订阅链接、两种格式一致性、稳定版本、单条变更、内容恢复、删除/重新加入及公开字段边界检查。导出字段使用明确白名单，内部研究文档、本地原稿路径和未发布文章不作为资料接口输入。
 
 ## 发布状态与失败处理
 

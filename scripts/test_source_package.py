@@ -22,6 +22,7 @@ class SourcePackageTest(unittest.TestCase):
         }]))
         self.write('src/vendor/marked-LICENSE.md', 'License')
         self.write('src/content.js', 'export const site = {};')
+        self.write('content/updates.json', '{"schema_version": 1, "records": {}}')
         self.write('content/posts/article.md', '# Published article')
         self.write('content/posts/en/article.md', '# Published translation')
 
@@ -46,6 +47,7 @@ class SourcePackageTest(unittest.TestCase):
         with ZipFile(target) as bundle:
             names = set(bundle.namelist())
             self.assertIn('kernel-portfolio/content/posts/en/article.md', names)
+            self.assertIn('kernel-portfolio/content/updates.json', names)
             for name in private:
                 self.assertNotIn('kernel-portfolio/' + name, names)
             for name in names:

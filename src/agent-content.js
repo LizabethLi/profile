@@ -1,5 +1,6 @@
 import { localePath, messages } from './locales.js';
 import { absoluteUrl } from './seo.js';
+import { followLinks } from './follow.js';
 
 const text = value => String(value).replace(/[\\`*_[\]<>]/g, '\\$&');
 const mdLink = (label, url) => `[${text(label)}](<${new URL(url).href}>)`;
@@ -54,6 +55,10 @@ export function renderProfileMarkdown(site, posts) {
   parts.push(`## ${text(site.contact.panelTitle)}`, mdLink(site.profile.email, `mailto:${site.profile.email}`));
   for (const social of site.socials) parts.push(`- ${mdLink(social.label, social.href)}`);
   parts.push(`${text(site.contact.wechat.label)}: ${text(site.contact.wechat.name)}`, mdLink(site.contact.wechat.qrLabel, absoluteUrl(site, site.contact.wechat.qrImage)));
+  const follow = followLinks(site);
+  parts.push(`## ${site.locale === 'zh' ? '订阅公开更新' : 'Follow public updates'}`,
+    mdLink(site.locale === 'zh' ? 'Agent 订阅说明' : 'Agent subscription guide', follow.guide),
+    mdLink('JSON Feed', follow.json), mdLink('RSS', follow.rss), mdLink('Profile JSON', follow.profile));
   return parts.join('\n\n') + '\n';
 }
 
@@ -95,6 +100,15 @@ export function renderAgentIndex(englishSite, chineseSite, englishPosts, chinese
   for (const [site, posts] of [[englishSite, englishPosts], [chineseSite, chinesePosts]]) {
     parts.push(site.locale === 'en' ? '## Articles — English translations' : '## Articles — Chinese originals');
     for (const post of posts) parts.push(`- ${mdLink(post.title, absoluteUrl(site, post.href + 'source.md'))}: ${mdLink('HTML', absoluteUrl(site, post.href))}`);
+  }
+  parts.push('## Follow public updates',
+    'Public static files accessed with HTTP GET; no account, API key, server-side search or push service. Scheduling and saved subscription state belong to the client. Choose one language, save the first feed fetch as a baseline, and check weekly for unseen item IDs.');
+  for (const site of [englishSite, chineseSite]) {
+    const endpoints = followLinks(site);
+    parts.push(`- ${mdLink(site.locale === 'en' ? 'English profile JSON' : '中文资料 JSON', endpoints.profile)}: public career, work and article index.`,
+      `- ${mdLink(site.locale === 'en' ? 'English JSON Feed' : '中文 JSON Feed', endpoints.json)}: latest revision per resource, with stable resource identifiers and change summaries.`,
+      `- ${mdLink(site.locale === 'en' ? 'English RSS' : '中文 RSS', endpoints.rss)}`,
+      `- ${mdLink(site.locale === 'en' ? 'Agent subscription guide' : 'Agent 订阅说明', endpoints.guide)}`);
   }
   return parts.join('\n\n') + '\n';
 }

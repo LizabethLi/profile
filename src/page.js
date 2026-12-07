@@ -45,6 +45,8 @@ export function PageShell(site, content, {
   <link rel="author" href="${link(localePath('/', site.locale))}">
   <link rel="alternate" type="text/markdown" href="${link(localePath(path, site.locale) + 'source.md')}">
   <link rel="describedby" type="text/plain" href="${link('/llms.txt')}">
+  <link rel="alternate" type="application/feed+json" title="${escape(site.profile.name)} — ${site.locale === 'zh' ? '公开更新' : 'public updates'}" href="${link(localePath('/feed.json', site.locale))}">
+  <link rel="alternate" type="application/rss+xml" title="${escape(site.profile.name)} — RSS" href="${link(localePath('/feed.xml', site.locale))}">
   ${locales.map(locale => `<link rel="alternate" hreflang="${htmlLang(locale)}" href="${link(site.origin + localePath(path, locale))}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${link(site.origin + localePath(path, 'en'))}">
   <script src="${link('/language.js')}"></script>
