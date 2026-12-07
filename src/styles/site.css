@@ -89,7 +89,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .terminal-caret,[data-terminal-command].is-typing::after{display:inline-block;width:7px;height:14px;background:#ecedf1;vertical-align:-2px}
 [data-terminal-command].is-typing::after{content:'';margin-left:2px}
 .terminal-ready{min-height:22px;line-height:22px}
-.terminal-follow{border-top:1px solid #ffffff20;padding-top:6px}
+.terminal-follow{border-bottom:1px solid #ffffff20;padding-bottom:6px}
 .follow-copy{width:100%;min-height:44px;gap:8px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;text-align:left;text-decoration:none;flex-wrap:wrap}
 .follow-copy:not([hidden]){display:flex;align-items:center}
 .follow-copy:hover{background:#ffffff08}

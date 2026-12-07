@@ -129,7 +129,7 @@ SEO/GEO 的首轮修改只影响 HTML 的 `<head>`、结构化数据和独立文
 - `/profile/zh/feed.xml`：RSS 2.0，与 JSON Feed 包含相同通知。
 - `/profile/zh/follow.md`：订阅说明、字段含义与可复制的 Agent 指令。
 
-首页右侧终端的 `cat follow.md` 整行可点击，一键复制给 Agent 的关注指令，并短暂显示勾号和“已复制”；不会展开或增加卡片高度。剪贴板不可用时弹出手动复制对话框，无 JavaScript 时则链接到 `follow.md`。详细说明与各订阅源入口保留在该文件中。页面 `<head>`、`llms.txt` 与履历 Markdown 均声明订阅源，方便机器发现。中英文代表对应内容，订阅者选择一种即可。
+首页右侧终端按 `cat follow.md` → `cat socials.txt` → `cat wechat.md` 排列，优先展示 Agent 关注入口，入口下方用分隔线与其他联系方式区分。`cat follow.md` 整行可点击，一键复制给 Agent 的关注指令，并短暂显示勾号和“已复制”；不会展开或增加卡片高度。剪贴板不可用时弹出手动复制对话框，无 JavaScript 时则链接到 `follow.md`。详细说明与各订阅源入口保留在该文件中。页面 `<head>`、`llms.txt` 与履历 Markdown 均声明订阅源，方便机器发现。中英文代表对应内容，订阅者选择一种即可。
 
 内容与版本维护：
 
