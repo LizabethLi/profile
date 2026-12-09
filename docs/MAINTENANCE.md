@@ -95,6 +95,21 @@ npm run serve
 
 检查覆盖中英文页面、项目路径、文章正文、语言切换、图片和字体、原文链接、Markdown 下载、站点地图及安全 Markdown 渲染。页面布局和交互仍需在浏览器中查看。
 
+## Google Analytics 4
+
+网站使用 `liz-profile` 数据流的公开衡量 ID `G-4KV9RRD9TE`，在 `src/analytics.js` 中维护。纯数字 Stream ID 不用于网页接入，也不需要 Measurement Protocol API secret。更新代码后仍按原有 GitHub Pages 流程发布，无需额外服务器或修改 Actions。
+
+中英文主页、博客目录和文章共用此 ID。`src/page.js` 只在规范语言页面加载统计，旧地址的语言跳转入口不加载。运行时还限制为 `https://lizabethli.github.io/profile/en/` 和 `/profile/zh/` 下的页面；localhost、其他预览域名和本地文件不会加载 Google 脚本或发送事件。
+
+- 页面浏览：由 Google tag 的 `config` 自动发送一次 `page_view`，不额外手动发送。
+- 外链点击：由 GA 数据流中的“增强型衡量”设置管理；没有再添加重复的外链点击事件。
+- `agent_follow_copy`：只在关注指令成功写入剪贴板后发送；它表示复制成功，不代表订阅成功。手动复制回退弹窗不会计数。
+- `contact_email_click`：点击邮箱链接时发送，仅记录语言，不在自定义事件中附带邮箱地址、链接文本或剪贴板内容。
+
+脚本异步加载，不改变页面布局；广告个性化和 Google signals 关闭。我们配置的页面与来源 URL 去掉查询参数和 fragment，因此目前不提供基于 UTM 参数的推广活动归因。Google 增强型衡量的其他数据收集选项由数据流设置决定。
+
+发布后，在 GA 的“实时 / Realtime”报告中验证一次真实页面访问和成功复制关注指令；后续在页面报告中按 `/profile/en/`、`/profile/zh/` 查看不同语言。静态 JSON/RSS 的 Agent 请求不会执行浏览器脚本，不能据此统计真实订阅量。只有本地验证通过，不代表 GA 后台已经收到数据。
+
 ## SEO 与 agent 文本入口
 
 SEO/GEO 的首轮修改只影响 HTML 的 `<head>`、结构化数据和独立文本文件，正文、样式、卡片及客户端交互不变。

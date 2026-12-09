@@ -20,7 +20,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(new URL('styles/', dist), { recursive: true });
 await cp(new URL('../public/', import.meta.url), dist, { recursive: true });
 await cp(new URL('../src/styles/', import.meta.url), new URL('styles/', dist), { recursive: true });
-for (const name of ['interactions.js', 'pointer-companion.js', 'blog.js', 'language.js']) await cp(new URL(`../src/${name}`, import.meta.url), new URL(name, dist));
+for (const name of ['interactions.js', 'pointer-companion.js', 'blog.js', 'language.js', 'analytics.js']) await cp(new URL(`../src/${name}`, import.meta.url), new URL(name, dist));
 async function page(path, html, markdown) {
   const directory = new URL(stripBasePath(path).replace(/^\//, ''), dist);
   await mkdir(directory, { recursive: true });

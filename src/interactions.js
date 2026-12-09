@@ -42,6 +42,7 @@ document.querySelectorAll('[data-copy-follow]').forEach(button => {
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(field.value);
+      document.dispatchEvent(new Event('profile:follow-copied'));
       button.classList.add('is-copied');
       label.textContent = button.dataset.copiedLabel;
       status.textContent = button.dataset.success;

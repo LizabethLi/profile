@@ -50,6 +50,7 @@ export function PageShell(site, content, {
   ${locales.map(locale => `<link rel="alternate" hreflang="${htmlLang(locale)}" href="${link(site.origin + localePath(path, locale))}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${link(site.origin + localePath(path, 'en'))}">
   <script src="${link('/language.js')}"></script>
+  ${localeEntry ? '' : `<script defer src="${link('/analytics.js')}"></script>`}
   ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</script>` : ''}
   <link rel="icon" href="${link('/favicon.svg')}" type="image/svg+xml">
   <link rel="preload" href="${link('/assets/space-grotesk-semibold.woff2')}" as="font" type="font/woff2" crossorigin>

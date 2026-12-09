@@ -11,6 +11,7 @@ import { localePath } from '../src/locales.js';
 import { basePath, sitePath, stripBasePath } from '../src/paths.js';
 import { checkSeo } from './check-seo.mjs';
 import { checkSubscriptions } from './check-subscriptions.mjs';
+import { checkAnalytics } from './check-analytics.mjs';
 
 const root = resolve(new URL('../dist', import.meta.url).pathname);
 const english = await loadPosts('en');
@@ -158,4 +159,5 @@ assert.deepEqual(languageScenario({ mount: '/profile', path: '/profile/en/', has
 assert.deepEqual(languageScenario({ mount: '/profile', path: '/profile/en/writing/openclaw-device-sync/', hash: '#section-2' }).choose('zh'), { saved: 'zh', hash: '' });
 await checkSeo(root, [[site, english], [zhSite, chinese]]);
 await checkSubscriptions(root, [[site, english], [zhSite, chinese]]);
+await checkAnalytics(root, pages);
 console.log(`Passed: ${pages.length} pages; ${english.length} full bilingual articles; project-path routing, language preferences, canonical/hreflang, sitemap, dates, publication links, navigation, assets, downloads and safe Markdown.`);
