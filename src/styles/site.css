@@ -35,13 +35,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* A tiny terminal cat, separate from the native cursor and all hit targets. */
 .pointer-companion-layer{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
-.pointer-companion{--cat-outline:#373348;--cat-coat:#c5b8ed;--cat-cream:#f5efe4;--cat-ear:#e9abc4;--cat-bell:#e8b956;position:absolute;left:0;top:0;width:32px;height:32px;pointer-events:none;user-select:none;opacity:0;visibility:hidden;transform:translate3d(-64px,-64px,0);filter:drop-shadow(0 2px 1px #0f111518)}
+.pointer-companion{--cat-outline:#34251d;--cat-coat:#9a7048;--cat-stripe:#5b3d29;--cat-cream:#c9aa7c;--cat-ear:#b76f63;--cat-eye:#a8ad62;--cat-pupil:#17130f;--cat-nose:#75473d;position:absolute;left:0;top:0;width:32px;height:32px;pointer-events:none;user-select:none;opacity:0;visibility:hidden;transform:translate3d(-64px,-64px,0);filter:drop-shadow(0 2px 1px #0f111518)}
 .pointer-companion.is-visible{opacity:1;visibility:visible;will-change:transform}
 .pointer-companion-facing,.pointer-companion-cat{display:block;width:32px;height:32px}
 .pointer-companion.faces-right .pointer-companion-facing{transform:scaleX(-1)}
 .pointer-companion .cat-eyes{transform-box:fill-box;transform-origin:center;transition:transform .12s ease-out}
 .pointer-companion.is-curious .cat-eyes{transform:scaleY(1.25)}
-@media(prefers-color-scheme:dark){.pointer-companion{--cat-outline:#5f577b;--cat-coat:#d3c4f6;--cat-cream:#fff4e7;filter:drop-shadow(0 2px 2px #0006)}}
+@media(prefers-color-scheme:dark){.pointer-companion{--cat-outline:#4a3325;--cat-coat:#b68455;--cat-stripe:#6a472f;--cat-cream:#d9bc8e;--cat-ear:#ca8072;--cat-eye:#bdc36f;filter:drop-shadow(0 2px 2px #0006)}}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.pointer-companion-layer{display:none}}
 
 /* Navigation */

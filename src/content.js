@@ -17,7 +17,7 @@ export const site = {
     name: 'Lizabeth Li',
     handle: 'liz',
     email: 'lqiongzhu@126.com',
-    avatar: null, // Set a local image path when you have a portrait to use.
+    avatar: '/assets/liz-cat-avatar.jpg',
     initials: 'LL',
     availability: 'AI Systems Architect & Technical Lead',
     shortAvailability: 'Shanghai, China',
