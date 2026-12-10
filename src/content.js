@@ -28,6 +28,7 @@ export const site = {
     { id: 'systems', label: 'Work' },
     { id: 'writing', label: 'Writing' },
     { id: 'projects', label: 'Open source' },
+    { id: 'life', label: 'Life' },
   ],
   // Optional template components remain reusable. Add verified data to enable.
   stats: [],

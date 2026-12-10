@@ -17,7 +17,7 @@ export const zhSite = {
   },
   navigation: site.navigation.map(item => ({
     ...item,
-    label: ({ systems: '项目', writing: '博客', resume: '履历', projects: '开源作品' })[item.id] || item.label,
+    label: ({ systems: '项目', writing: '博客', resume: '履历', projects: '开源作品', life: '生活' })[item.id] || item.label,
   })),
   activity: {
     ...site.activity,
