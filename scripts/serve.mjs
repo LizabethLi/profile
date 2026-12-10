@@ -12,6 +12,7 @@ if (!Number.isInteger(port) || port < 0 || port > 65535) {
 let candidatePort = port;
 const lastPort = Math.min(port + 20, 65535);
 const types = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.woff2':'font/woff2','.zip':'application/zip','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8' };
+types['.mp4'] = 'video/mp4';
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
@@ -24,7 +25,22 @@ const server = createServer(async (req, res) => {
     if (filename !== root && !filename.startsWith(root + sep)) { res.writeHead(403).end(); return; }
     if ((await stat(filename)).isDirectory()) filename = resolve(filename, 'index.html');
     const body = await readFile(filename);
-    res.writeHead(200, { 'Content-Type': types[extname(filename)] || 'application/octet-stream' }).end(body);
+    const headers = { 'Content-Type': types[extname(filename)] || 'application/octet-stream', 'Content-Length': body.length };
+    if (extname(filename) === '.mp4') {
+      headers['Accept-Ranges'] = 'bytes';
+      if (req.headers.range && req.method === 'GET') {
+        const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+        const start = range?.[1] ? Number(range[1]) : range?.[2] ? Math.max(0, body.length - Number(range[2])) : NaN;
+        const end = range?.[1] && range?.[2] ? Math.min(Number(range[2]), body.length - 1) : body.length - 1;
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || start > end || start >= body.length) {
+          res.writeHead(416, { 'Content-Range': `bytes */${body.length}`, 'Content-Length': 0 }).end(); return;
+        }
+        headers['Content-Range'] = `bytes ${start}-${end}/${body.length}`;
+        headers['Content-Length'] = end - start + 1;
+        res.writeHead(206, headers).end(body.subarray(start, end + 1)); return;
+      }
+    }
+    res.writeHead(200, headers).end(req.method === 'HEAD' ? undefined : body);
   } catch {
     res.writeHead(404, { 'Content-Type':'text/html; charset=utf-8' }).end(await readFile(resolve(root, '404.html')));
   }

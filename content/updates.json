@@ -3,7 +3,7 @@
   "created_at": "2026-12-07T03:51:41.832Z",
   "records": {
     "en:profile:lizabeth-li": {
-      "hash": "3938aa5ac0532f34a0c15ec80eb62c4db5e06019a30ee21282c92beafe90c16b",
+      "hash": "248462331d5e6319bd524bb683b664778d35f38c33a76cf2163dc412a46e9227",
       "fields": {
         "id": "9808996f60a9023982daab56da4c4d5ee5b0c037dceaa8b62904663e455e9e4e",
         "type": "2021b7c372990f797e86cb0f85931f66372edc040135039b0a741c1827b3475c",
@@ -18,14 +18,17 @@
         "education": "0dae5d10f27e399974929b5f083367a92689e3e2e8781ad882f1da79bcfc3eec",
         "skills": "cd4ed8f7ac27ca0b8635513e69b140e4bc04313173585d9be89dd144ecb49f63",
         "community": "a17b319ff455ef037e63bed3170f0477987ec1360562145c3b574f11d74026a5",
+        "interests": "0d70c7c40b3fa5617c33054cd5f5dd48f1c43792c14c5057b92baa93ea9be066",
         "contact": "0eec2cfc462791ceb730cb61d5962e9c511ae8522747f7d7ca0dd600d7466088"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-09T11:49:11.566Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "interests"
+      ]
     },
     "en:work:enterprise-copilot": {
       "hash": "2bc5f7339a70a92fe6d538b848cc2d4f381cc916cddf900de8cef1cf0149c4cc",
@@ -558,7 +561,7 @@
       "changed_fields": []
     },
     "zh:profile:lizabeth-li": {
-      "hash": "c5c8705d7d0ef6a303b0d6aed14f3aa724319a85bb2139c933b891f3c89ca4a0",
+      "hash": "3511ba7551beb3045489ffbf16b74c5db8d74e1dfd78e996dec32b2c6c0baa37",
       "fields": {
         "id": "8ea7218636b5611fb4a7d26b62c4fa86ae30e8182eed8e88a9ab6f43d8ad812a",
         "type": "2021b7c372990f797e86cb0f85931f66372edc040135039b0a741c1827b3475c",
@@ -573,14 +576,17 @@
         "education": "dee0e8dde4f2945894c80f29f75cf3a4eecb41f47d8691f2f367f76d08184e46",
         "skills": "cc63ceff67801dc3909eb9bac4316ca914b9a7f881ec54bd0ad879c2cb04dd11",
         "community": "fda2b38deb518651f1dfd51849a063d365ffdbdcdb97191e37be73c4b833e3ca",
+        "interests": "d5932ab0f3a87ed4b4f50e63cf6fa59f76b3b3c72a1452f8dfcd3fc182509730",
         "contact": "157de52a8dd49c31636507c0baa09fc13c20eb89cff92d7d9122a46c33ca7a2b"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-09T11:49:11.566Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "interests"
+      ]
     },
     "zh:work:enterprise-copilot": {
       "hash": "b025a0dcc5af68909c9bfd3eccc7f0e5e772ff66c5f05c167d0d2f3756984c03",

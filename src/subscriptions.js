@@ -4,6 +4,7 @@ import { absoluteUrl, personId } from './seo.js';
 import { localePath } from './locales.js';
 import { followLinks } from './follow.js';
 import { escape } from './components/shared.js';
+import { lifeContent } from './life.js';
 
 const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === 'object'
   ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;
@@ -26,6 +27,7 @@ export function publicRecords(site, posts) {
       education: site.resume.education.map(item => pick(item, ['degree', 'institution', 'period', 'location', 'summary'])),
       skills: site.skills.groups.map(item => pick(item, ['name', 'items'])),
       community: site.resume.engagement,
+      interests: lifeContent(site.locale).albums.map(album => ({ name: album.title, description: album.description })),
       contact: { email: site.profile.email, socials: site.socials.map(item => pick(item, ['label', 'href'])) },
     }),
     ...site.systems.items.map(item => make('work', item.id, {
@@ -106,7 +108,7 @@ function changeSummary(site, entry) {
   if (entry.change_type === 'added') return zh ? '新增公开内容。' : 'New public content.';
   const labels = zh ? {
     title: '标题', headline: '职业定位', summary: '简介', location: '所在地', career_summary: '职业概览', experience: '工作经历',
-    education: '教育经历', skills: '技能', community: '社区活动', contact: '联系方式', role: '职责', metrics: '成果与规模',
+    education: '教育经历', skills: '技能', community: '社区活动', interests: '个人兴趣', contact: '联系方式', role: '职责', metrics: '成果与规模',
     architecture: '架构说明', case_notes: '案例说明', content_sha256: '文章正文', tags: '主题', status: '项目状态',
     original_published_date: '原始发表日期', original_url: '原文链接', original_publication: '原始发布平台',
     context: '项目领域', detail: '详细介绍', url: '页面链接', markdown_url: '文本链接', category: '分类', links: '资源链接',

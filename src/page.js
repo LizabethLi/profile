@@ -6,10 +6,11 @@ import { Activity } from './components/activity.js';
 import { Resume, Writing, Systems, Projects } from './components/sections.js';
 import { Footer } from './components/footer.js';
 import { PointerCompanion } from './components/pointer-companion.js';
+import { Life } from './components/life.js';
 import { absoluteUrl, profileStructuredData } from './seo.js';
 
 export function renderPage(site, options = {}) {
-  const content = `${Hero(site)}${site.stats.length ? Stats(site) : ''}${site.activity.enabled ? Activity(site) : ''}${Resume(site)}${Systems(site)}${Writing(site)}${Projects(site)}`;
+  const content = `${Hero(site)}${site.stats.length ? Stats(site) : ''}${site.activity.enabled ? Activity(site) : ''}${Resume(site)}${Systems(site)}${Writing(site)}${Projects(site)}${Life(site)}`;
   return PageShell(site, content, { structuredData: profileStructuredData(site), ...options });
 }
 
@@ -58,6 +59,7 @@ export function PageShell(site, content, {
   <link rel="stylesheet" href="${link('/styles/tokens.css')}">
   <link rel="stylesheet" href="${link('/styles/site.css')}">
   <link rel="stylesheet" href="${link('/styles/blog.css')}">
+  ${home ? `<link rel="stylesheet" href="${link('/styles/life.css')}"><script type="module" src="${link('/life-gallery.js')}"></script>` : ''}
   <script type="module" src="${link('/interactions.js')}"></script>
   <script type="module" src="${link('/blog.js')}"></script>
 </head>

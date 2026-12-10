@@ -52,3 +52,9 @@ The product cover and screenshot below are copied byte-for-byte from the owner's
 | `public/assets/projects/copy2translate.png` | [Copy2Translate application screenshot](https://github.com/LizabethLi/Copy2Translate/blob/main/images/tool.png) |
 
 Enterprise case cards use owner-approved career summaries, technical descriptions and scale figures. Internal research documents, application screenshots and implementation diagrams are not included.
+
+## December 2026 personal albums
+
+The photographs under `public/assets/life/` were supplied by the owner for the cat, community and travel albums. Website copies are orientation-corrected WebP images, resized proportionally to a maximum edge of 2000 pixels without cropping or stretching. Embedded metadata is removed; source originals remain outside the public website. The earlier `liz-cat-avatar.jpg` close-up is also retained in the cat album. Album captions and alternative text are maintained in both languages in `src/life.js`.
+
+`public/assets/life/cats/cat-at-sunset.mp4` is an owner-supplied AI-generated cat clip. Its original H.264 video and AAC audio are retained without re-encoding or cuts, and its visible AI label is preserved. It is remuxed for progressive loading, with source account/device metadata removed and an AI-generation note retained. `cat-at-sunset-poster.webp` is a frame extracted from the same clip. Both language captions explicitly identify the clip as AI-generated.

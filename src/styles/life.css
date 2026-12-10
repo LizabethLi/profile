@@ -1,0 +1,53 @@
+/* Personal albums use the site's type, spacing and light/dark theme tokens. */
+.life-intro{margin-top:-14px}
+.life-albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;width:100%}
+.life-album{min-width:0}
+.life-cover-control{list-style:none;display:flex;flex-direction:column;align-items:center;gap:24px;padding:22px 12px 12px;text-align:center;cursor:pointer;border-radius:12px}
+.life-cover-control::-webkit-details-marker{display:none}
+.life-cover-control:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.life-stack{position:relative;isolation:isolate;display:block;width:72%;max-width:180px;aspect-ratio:1/1.08;transition:transform .2s ease}
+.life-stack::before,.life-stack::after{content:'';position:absolute;inset:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:0 5px 12px color-mix(in srgb,var(--text) 10%,transparent);z-index:-1}
+.life-stack::before{transform:rotate(-10deg) translate(-7px,3px)}
+.life-stack::after{transform:rotate(9deg) translate(7px,3px)}
+.life-cover{display:flex;width:100%;height:100%;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:0 6px 16px color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
+.life-cover img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px;background:var(--background)}
+.life-cover-placeholder{display:grid;place-items:center;width:100%;padding:8px;border-radius:7px;color:var(--muted);background:linear-gradient(140deg,var(--accent-soft),var(--background))}
+.life-album-copy{display:flex;flex-direction:column;gap:5px}
+.life-album-title{font-family:var(--font-heading);font-size:18px;font-weight:600;line-height:1.4}
+.life-album-description{font-size:13px;color:var(--muted)}
+.life-cover-control:focus-visible .life-stack{transform:translateY(-5px)}
+@media(hover:hover){.life-cover-control:hover .life-stack{transform:translateY(-5px)}.life-cover-control:hover .life-album-title{color:var(--accent)}}
+.life-album[open]{grid-column:1/-1}
+.life-album[open] .life-cover-control{max-width:320px;margin:auto}
+.life-album-panel{width:100%;padding:16px 0}
+.life-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:20px;width:100%}
+.life-photo{display:flex;flex-direction:column;min-width:0;padding:6px 6px 0;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 3px 10px color-mix(in srgb,var(--text) 7%,transparent);transition:border-color .2s,transform .2s}
+.life-photo-frame{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:7px;overflow:hidden;background:var(--background)}
+.life-photo-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.life-video-badge{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:6px;background:#17171bd9;color:#fff;font-size:12px;line-height:1.4}
+.life-photo-caption{padding:9px 5px 10px;font-size:13px;overflow-wrap:anywhere}
+@media(hover:hover){.life-photo:hover{border-color:var(--accent);transform:translateY(-3px)}}
+.life-album-count{margin-top:24px;color:var(--muted)}
+.life-empty{display:grid;align-content:center;justify-items:center;gap:10px;min-height:220px;text-align:center;padding:24px}
+.life-empty>p:first-child{font-family:var(--font-heading);font-size:22px}
+.life-dialog{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--background);color:var(--text);font:inherit}
+.life-dialog[open]{display:flex;flex-direction:column}
+.life-dialog::backdrop{background:var(--background)}
+.life-dialog [hidden]{display:none!important}
+.life-dialog-header{display:flex;flex-shrink:0;align-items:center;justify-content:space-between;gap:24px;padding:24px var(--gutter) 18px;border-bottom:1px solid var(--border);background:var(--background)}
+.life-dialog-header h2{font-size:30px;line-height:1.3;margin-top:5px}
+.life-dialog-description{font-size:13px;color:var(--muted);margin-top:5px}
+.life-control{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:500 14px/1.4 var(--font-body);white-space:nowrap}
+.life-control:hover{border-color:var(--accent);color:var(--accent)}
+.life-close span{font-size:22px;line-height:1}
+.life-dialog-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:pan-y pinch-zoom;padding:10px var(--gutter) 32px}
+.life-viewer{display:flex;flex:1;min-height:0;flex-direction:column;gap:16px;padding:20px var(--gutter) 24px}
+.life-viewer-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;flex-shrink:0}
+.life-original{font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.life-viewer-frame{display:grid;place-items:center;flex:1;min-height:0;background:var(--surface);border-radius:12px;overflow:hidden}
+.life-viewer-frame img,.life-viewer-frame video{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.life-viewer-frame p{padding:24px;text-align:center}
+.life-viewer-caption{font-size:14px;flex-shrink:0}
+@media(width<810px){.life-albums{gap:14px}.life-cover-control{padding:16px 4px 8px;gap:20px}.life-album-title{font-size:15px}.life-album-description{font-size:12px}.life-cover-placeholder{font-size:11px;letter-spacing:0}.life-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.life-dialog-header{padding-block:16px;gap:12px}.life-dialog-header h2{font-size:24px}}
+@media(width<480px){.life-albums{gap:10px}.life-cover{padding:4px}.life-album-description{display:none}.life-dialog-description{max-width:200px}.life-dialog-header .eyebrow{font-size:10px}.life-photo-grid{gap:10px}.life-photo-caption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.life-stack,.life-photo{transition:none}.life-cover-control:hover .life-stack,.life-cover-control:focus-visible .life-stack,.life-photo:hover{transform:none}}

@@ -1,6 +1,7 @@
 import { localePath, messages } from './locales.js';
 import { absoluteUrl } from './seo.js';
 import { followLinks } from './follow.js';
+import { lifeContent } from './life.js';
 
 const text = value => String(value).replace(/[\\`*_[\]<>]/g, '\\$&');
 const mdLink = (label, url) => `[${text(label)}](<${new URL(url).href}>)`;
@@ -52,6 +53,9 @@ export function renderProfileMarkdown(site, posts) {
     parts.push(`### ${mdLink(item.name, section(item.id + '-title'))}`, text(item.category), text(item.summary), text(item.detail), text(item.tags.join(' · ')));
     for (const action of item.links) parts.push(`- ${mdLink(action.label, action.path ? absoluteUrl(site, localePath(action.path, site.locale)) : action.href)}`);
   }
+  const life = lifeContent(site.locale);
+  parts.push(`## ${text(life.title)}`, text(life.description));
+  for (const album of life.albums) parts.push(`- ${mdLink(album.title, section('life-album-' + album.id))}: ${text(album.description)}`);
   parts.push(`## ${text(site.contact.panelTitle)}`, mdLink(site.profile.email, `mailto:${site.profile.email}`));
   for (const social of site.socials) parts.push(`- ${mdLink(social.label, social.href)}`);
   parts.push(`${text(site.contact.wechat.label)}: ${text(site.contact.wechat.name)}`, mdLink(site.contact.wechat.qrLabel, absoluteUrl(site, site.contact.wechat.qrImage)));

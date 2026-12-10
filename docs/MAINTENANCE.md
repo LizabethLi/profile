@@ -38,6 +38,7 @@ cd profile
 | 英文介绍、展示名、联系方式、职业经历、技能、首页精选 | [src/content.js](../src/content.js) |
 | 中文介绍、职业经历、技能等对应文案 | [src/content.zh.js](../src/content.zh.js) |
 | 中英文系统案例、开源作品卡片、项目职责与链接 | [src/showcase.js](../src/showcase.js) |
+| 生活相册、照片列表及中英文说明 | [src/life.js](../src/life.js) |
 | 中文文章 | [content/posts/](../content/posts/) |
 | 英文文章 | [content/posts/en/](../content/posts/en/) |
 | 文章日期、标签、原文 URL、中英文文件对应关系 | [content/posts.json](../content/posts.json) |
@@ -47,7 +48,7 @@ cd profile
 
 展示名通过 `profile.name` 统一使用 **Lizabeth Li**，头像文字通过 `profile.initials` 配置为 `LL`。浏览器标题、搜索摘要也应同步修改；GitHub、LinkedIn 等已有账号链接按实际地址维护。
 
-首页正文按「履历 → 代表性项目 → 博客精选 → 开源作品」排列。顶部导航仅保留履历、项目、博客和开源作品四项；介绍下方不再重复显示快捷跳转，也不在导航栏重复放置联系按钮。「工作之外」与「技术与能力」以履历内的普通段落及分类文本行直接展示，使用与工作经历、教育经历一致的标题层级，不使用独立卡片或折叠。首屏右侧的 `#connect` 终端联系卡从 `profile.email`、`socials` 和 `contact.wechat` 读取内容，以 `cat socials.txt`、`cat wechat.md` 展示联系方式和公众号二维码。Email / 邮箱作为短链接与社交链接同行展示，悬停显示完整地址，点击打开邮件应用。命令快速播放一次打字效果，再逐组显示输出；点击、键盘聚焦或开启减少动态效果时立即展示全部内容，无 JavaScript 时也显示完整内容。这些命令仅用于展示，不执行系统操作。二维码可点开原图。页面底部不再重复联系区；首页及文章页的页脚仅显示 `© 2026 Lizabeth Li`，年份与姓名分别从 `footer.year` 和 `profile.name` 读取。
+首页正文按「履历 → 代表性项目 → 博客精选 → 开源作品 → 屏幕之外」排列。顶部导航仅保留履历、项目、博客和开源作品四项；介绍下方不再重复显示快捷跳转，也不在导航栏重复放置联系按钮。「社区与分享」与「技术与能力」以履历内的普通段落及分类文本行直接展示，使用与工作经历、教育经历一致的标题层级，不使用独立卡片或折叠。首屏右侧的 `#connect` 终端联系卡从 `profile.email`、`socials` 和 `contact.wechat` 读取内容，以 `cat socials.txt`、`cat wechat.md` 展示联系方式和公众号二维码。Email / 邮箱作为短链接与社交链接同行展示，悬停显示完整地址，点击打开邮件应用。命令快速播放一次打字效果，再逐组显示输出；点击、键盘聚焦或开启减少动态效果时立即展示全部内容，无 JavaScript 时也显示完整内容。这些命令仅用于展示，不执行系统操作。二维码可点开原图。页面底部不再重复联系区；首页及文章页的页脚仅显示 `© 2026 Lizabeth Li`，年份与姓名分别从 `footer.year` 和 `profile.name` 读取。
 
 背景鼠标光斑为 160px，颜色透明度由 `src/styles/tokens.css` 的 `--glow` 控制。光斑直接跟随鼠标中心，不对位置做缓动；鼠标离开页面或窗口失焦时隐藏，触屏和减少动态效果模式下关闭。卡片本身的悬停高亮独立保留。
 
@@ -62,6 +63,21 @@ cd profile
 私有底稿和旧历史备份保存在忽略的 `.private/` 下，不提交、不打包，也不加入 SEO 或 agent 索引。若底稿曾进入未发布提交，需要重建干净提交；仅新增删除提交不能清除历史内容。
 
 `dist/` 是自动生成的发布结果，不作为内容编辑入口，也不提交到 Git。`.github/workflows/deploy-pages.yml` 是发布流程，只有调整构建环境或部署方式时才需要改它。
+
+## 生活相册
+
+首页在开源作品之后增加「屏幕之外 / Beyond the screen」，默认并排展示猫咪、社区、旅行三叠相片。履历内原「工作之外」标题改为「社区与分享 / Community & speaking」，原来的社区经历内容保留。
+
+鼠标悬停只轻微抬起封面；点击或用键盘激活才打开全屏相册。照片按统一 4:3 格子排列，原图等比例完整显示，不拉伸、不裁切，横图或竖图周围可留空。相册展示完整照片列表，支持上下滚动；顶部关闭按钮保持可见，关闭或 Esc 返回原页面。点击单张照片放大，返回时保留原来的滚动位置。原生 dialog 管理焦点和背景交互；无 JavaScript 时，原生 details 展开相册，图片链接仍可查看原图。
+
+照片、视频与中英文标题、说明集中维护在 `src/life.js` 的 `photoAlbums`。三个相册使用主人提供的真实素材；猫咪相册另外包含一段明确标注为 AI 生成的短片。新增素材时：
+
+1. 将准备公开的照片放到 `public/assets/life/cats/`、`community/` 或 `travel/`（按需创建目录），建议使用压缩过的 JPEG 或 WebP。
+2. 在对应 `photos` 数组追加 `{ src, width, height, alt: { en, zh }, caption: { en, zh } }`，其中 `src` 为 `/assets/life/...` 路径，宽高填写网页图片实际尺寸。数组第一张就是封面；更换封面时保留其余已有照片，空相册不生成虚构图片。
+3. 视频使用 MP4（H.264/AAC），额外填写 `type: 'video'` 与 `poster` 图片路径。列表只显示海报和视频标识，点击后打开原生播放器，手动播放；返回、关闭或 Esc 都会停止播放并释放视频。照片和视频数量分别显示。无 JavaScript 时可直接打开视频文件。本地预览服务提供视频 MIME 类型和字节范围请求，支持拖动进度。
+4. 运行 `npm run build`、`npm run check`，在本地刷新查看。照片按需加载，图片数量不受初始示意图限制。
+
+相关文件：`src/components/life.js` 生成页面，`src/life-gallery.js` 处理相册交互，`src/styles/life.css` 沿用全站主题。样式与脚本只在主页加载，不增加服务或 npm 依赖。个人兴趣名称与简介同步到主页 Markdown 和 `profile.json` 的 `interests` 字段；修改这些公开文字后运行 `npm run updates`，仅增减照片不产生职业资料订阅通知。
 
 ## 新增或更新文章
 
