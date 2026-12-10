@@ -5,7 +5,7 @@
 .life-cover-control{list-style:none;display:flex;flex-direction:column;align-items:center;gap:24px;padding:22px 12px 12px;text-align:center;cursor:pointer;border-radius:12px}
 .life-cover-control::-webkit-details-marker{display:none}
 .life-cover-control:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-.life-stack{position:relative;isolation:isolate;display:block;width:72%;max-width:180px;aspect-ratio:1/1.08;transition:transform .2s ease}
+.life-stack{position:relative;isolation:isolate;display:block;width:92%;max-width:320px;aspect-ratio:4/3;transition:transform .2s ease}
 .life-stack::before,.life-stack::after{content:'';position:absolute;inset:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:0 5px 12px color-mix(in srgb,var(--text) 10%,transparent);z-index:-1}
 .life-stack::before{transform:rotate(-10deg) translate(-7px,3px)}
 .life-stack::after{transform:rotate(9deg) translate(7px,3px)}
