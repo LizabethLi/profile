@@ -10,7 +10,7 @@ export const site = {
   lang: 'en',
   locale: 'en',
   title: 'Lizabeth Li · AI Architect & Product Builder',
-  shareTitle: 'Lizabeth Li — AI Architect & Product Builder',
+  shareTitle: 'Lizabeth Li — AI Architect & Product Builder | Open Source & Writing',
   description: 'Lizabeth Li, AI Systems Architect & Technical Lead. Experience in large-scale payment graphs, risk intelligence, enterprise agents and agent harnesses.',
   origin: 'https://lizabethli.github.io',
   basePath,
