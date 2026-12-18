@@ -5,6 +5,7 @@ import { stripBasePath } from '../src/paths.js';
 import { localePath } from '../src/locales.js';
 import { absoluteUrl, personId } from '../src/seo.js';
 import { renderPage } from '../src/page.js';
+import { escape } from '../src/components/shared.js';
 import { renderMarkdown } from '../src/blog/posts.js';
 
 const jsonData = html => {
@@ -48,7 +49,8 @@ export async function checkSeo(root, localized) {
         const match = html.match(new RegExp(`<meta ${prefix}${key}" content="([^"]+)">`));
         assert(match, `Non-empty share ${key}`);
         const reference = key === 'title' ? html.match(/<title>(.*?)<\/title>/)[1] : html.match(/<meta name="description" content="([^"]+)">/)[1];
-        assert.equal(match[1], reference, 'Share metadata matches page metadata');
+        const custom = type === 'ProfilePage' && key === 'title' && site.shareTitle;
+        assert.equal(match[1], custom ? escape(site.shareTitle) : reference, 'Share metadata matches configured text');
       }
       assert(!JSON.stringify(data).includes('dateModified'), 'Build time must not become an invented content update date');
       if (post) {
@@ -65,6 +67,16 @@ export async function checkSeo(root, localized) {
         markdownOutputs.push(markdown);
         assert(index.includes(url + 'source.md'));
         if (type === 'ProfilePage') {
+          assert(html.includes(`<title>${escape(site.title)}</title>`));
+          const imagePath = `/assets/profile-${site.locale}.png`;
+          const png = await readFile(resolve(root, '.' + imagePath));
+          assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'Profile cover is PNG');
+          assert(png.length < 5_000_000, 'Profile cover fits LinkedIn image limit');
+          assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 627]);
+          assert(html.includes(`<meta property="og:image" content="${absoluteUrl(site, imagePath)}">`));
+          assert(html.includes('<meta property="og:image:width" content="1200">'));
+          assert(html.includes('<meta property="og:image:height" content="627">'));
+          assert.match(html, /<meta property="og:image:alt" content="[^"]+">/);
           assert.equal(entity.mainEntity['@id'], author['@id']);
           assert.deepEqual(author.sameAs, site.socials.map(social => social.href));
           assert.deepEqual(entity.hasPart.map(item => item.name), site.systems.items.map(item => item.title));

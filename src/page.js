@@ -9,6 +9,18 @@ import { PointerCompanion } from './components/pointer-companion.js';
 import { Life } from './components/life.js';
 import { absoluteUrl, profileStructuredData } from './seo.js';
 
+function profileShareImage(site) {
+  const image = absoluteUrl(site, `/assets/profile-${site.locale}.png`);
+  const alt = site.locale === 'zh'
+    ? `${site.profile.name} 的 AI 系统、开源项目与技术写作，旁边是终端里的像素猫。`
+    : `${site.profile.name} — AI systems, open-source tools and technical writing, with a pixel cat in a terminal.`;
+  return `<meta property="og:image" content="${escape(image)}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="${escape(alt)}">`;
+}
+
 export function renderPage(site, options = {}) {
   const content = `${Hero(site)}${site.stats.length ? Stats(site) : ''}${site.activity.enabled ? Activity(site) : ''}${Resume(site)}${Systems(site)}${Writing(site)}${Projects(site)}${Life(site)}`;
   return PageShell(site, content, { structuredData: profileStructuredData(site), ...options });
@@ -19,6 +31,7 @@ export function PageShell(site, content, {
   path = localePath('/', site.locale), type = 'website', publishedAt = null, structuredData = null, localeEntry = false,
 } = {}) {
   const canonicalUrl = absoluteUrl(site, localePath(path, site.locale));
+  const shareTitle = home && site.shareTitle ? site.shareTitle : title;
   return `<!doctype html>
 <html lang="${escape(lang)}" data-locale="${site.locale}" data-base-path="${escape(site.basePath)}"${localeEntry ? ' data-locale-entry="true"' : ''}>
 <head>
@@ -30,15 +43,15 @@ export function PageShell(site, content, {
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <meta name="author" content="${escape(site.profile.name)}">
-  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:title" content="${escape(shareTitle)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:type" content="${escape(type)}">
-  <meta property="og:url" content="${escape(canonicalUrl)}">
+  <meta property="og:url" content="${escape(canonicalUrl)}">${home ? '\n  ' + profileShareImage(site) : ''}
   <meta property="og:site_name" content="${escape(site.profile.name)}">
   <meta property="og:locale" content="${site.locale === 'zh' ? 'zh_CN' : 'en_US'}">
   <meta property="og:locale:alternate" content="${site.locale === 'zh' ? 'en_US' : 'zh_CN'}">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="${escape(title)}">
+  <meta name="twitter:title" content="${escape(shareTitle)}">
   <meta name="twitter:description" content="${escape(description)}">
   ${type === 'article' ? `<meta property="article:author" content="${link(absoluteUrl(site, localePath('/', site.locale)))}">` : ''}
   ${publishedAt ? `<meta property="article:published_time" content="${escape(publishedAt)}">` : ''}
