@@ -7,7 +7,7 @@ export const zhSite = {
   ...site,
   lang: 'zh-CN',
   locale: 'zh',
-  title: 'Lizabeth Li · AI 系统架构师',
+  title: 'Lizabeth Li · AI 架构师与产品开发者',
   shareTitle: 'Lizabeth Li — AI 系统、开源项目与技术写作',
   description: 'Lizabeth Li，AI 系统架构师与技术负责人。经验涵盖十几亿节点、千亿级边的资金关系图、大规模智能风控、企业级 Agent 与 Agent Harness。',
   profile: {
