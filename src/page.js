@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { locales, localePath, htmlLang } from './locales.js';
 import { escape, link } from './components/shared.js';
 import { Header } from './components/header.js';
@@ -8,6 +10,9 @@ import { Footer } from './components/footer.js';
 import { PointerCompanion } from './components/pointer-companion.js';
 import { Life } from './components/life.js';
 import { absoluteUrl, profileStructuredData } from './seo.js';
+
+// Refresh cached layout styles when their contents change, without busting every build.
+const siteStyleVersion = createHash('sha256').update(readFileSync(new URL('./styles/site.css', import.meta.url))).digest('hex').slice(0, 12);
 
 function profileShareImage(site) {
   const image = absoluteUrl(site, `/assets/profile-${site.locale}.png`);
@@ -70,7 +75,7 @@ export function PageShell(site, content, {
   <link rel="preload" href="${link('/assets/space-grotesk-semibold.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${link('/assets/inter-regular.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${link('/styles/tokens.css')}">
-  <link rel="stylesheet" href="${link('/styles/site.css')}">
+  <link rel="stylesheet" href="${link(`/styles/site.css?v=${siteStyleVersion}`)}">
   <link rel="stylesheet" href="${link('/styles/blog.css')}">
   ${home ? `<link rel="stylesheet" href="${link('/styles/life.css')}"><script type="module" src="${link('/life-gallery.js')}"></script>` : ''}
   <script type="module" src="${link('/interactions.js')}"></script>
