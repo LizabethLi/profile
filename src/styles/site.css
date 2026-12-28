@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* Hero and terminal */
 .hero-inner{padding-block:96px 104px}
-.hero-row{display:flex;align-items:center;gap:56px}
+.hero-row{display:flex;align-items:flex-start;gap:56px}
 .hero-text{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:22px}
 .identity{display:flex;align-items:center;gap:14px}
 .avatar{width:56px;height:56px;flex:none;border-radius:50%;outline:3px solid #fff;outline-offset:-3px;object-fit:cover;box-shadow:0 1px 2px #0f11151f,0 6px 16px #0f11151a}
@@ -255,7 +255,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 }
 
 @media (1000px <= width < 1200px){
-  .hero-row{flex-direction:row;gap:32px;align-items:center}
+  .hero-row{flex-direction:row;gap:32px;align-items:flex-start}
   .hero-text{width:auto}
   .terminal{width:360px}
   .hero-intro{font-size:18px}
