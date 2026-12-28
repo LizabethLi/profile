@@ -29,7 +29,7 @@ assert.deepEqual(new Set(sitemapUrls), new Set(['en/', 'zh/'].flatMap(prefix => 
 assert((await readFile(resolve(root, 'robots.txt'), 'utf8')).includes(`Sitemap: ${site.origin}${sitePath('/sitemap.xml')}`), 'Robots file advertises the production sitemap');
 await access(resolve(root, '.nojekyll'));
 async function checkLocalLinks(output, page) {
-  for (const [, pathname] of output.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
+  for (const [, pathname] of output.matchAll(/(?:src|href)="(\/[^"#?]*)(?:\?[^"#]*)?"/g)) {
     assert(pathname.startsWith(basePath + '/'), `${page}: link stays under the deployment path: ${pathname}`);
     const target = resolve(root, `.${stripBasePath(pathname)}`);
     await access(pathname.endsWith('/') ? resolve(target, 'index.html') : target);
