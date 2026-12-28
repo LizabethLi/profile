@@ -22,7 +22,11 @@ export const site = {
     initials: 'LL',
     availability: 'AI Systems Architect & Technical Lead',
     shortAvailability: 'Shanghai, China',
-    intro: 'I architect and build production AI systems. My experience spans payment graphs with over a billion nodes and roughly 100 billion edges, large-scale risk intelligence, and enterprise agents. My focus is agent harnesses and execution architecture—bringing retrieval, orchestration, and evaluation together under real-world constraints on reliability, latency, and cost.',
+    intro: [
+      'Hi, I’m Lizabeth. I build enterprise AI systems, with a focus on agent harnesses. Here I share the decisions behind that work—how agents use tools, work within permissions, and get evaluated—as well as what I learn from putting systems into production.',
+      'I’ve worked on large-scale consumer platforms and enterprise AI products built from scratch. I’m curious about which engineering lessons carry across those settings, and how new research might change the way we build. Agent infrastructure is another area I’m exploring.',
+      'You’ll find engineering notes, thoughts on papers and open-source projects, and tools I build for my own needs. I also enjoy exchanging ideas with researchers and engineers through Research AI+. Alongside the technical writing, I share community stories, travel, and glimpses of everyday life.',
+    ].join('\n\n'),
   },
   navigation: [
     { id: 'resume', label: 'Resume' },
@@ -41,8 +45,8 @@ export const site = {
   },
   resume: {
     label: '// RESUME',
-    title: 'From graph intelligence to agent architectures.',
-    summary: 'My work spans large-scale graph intelligence, enterprise knowledge systems and agent architectures across pharmaceuticals, financial services and consumer platforms. I combine solution architecture and technical leadership with hands-on engineering, evaluation and production delivery.',
+    title: 'AI Engineering & Technical Leadership',
+    summary: 'I lead the design and delivery of enterprise LLM applications and agent systems, with hands-on responsibility for architecture, core development, evaluation, and production operations. My work builds on nearly a decade of AI/ML experience across industry settings. Earlier at Tencent’s WeChat Pay, I developed and deployed large-scale production ML systems for payment risk, including graph-based risk intelligence.',
     work: [
       {
         period: 'Nov 2023 — Present', location: 'Shanghai, China',

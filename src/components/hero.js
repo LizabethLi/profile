@@ -8,7 +8,7 @@ export function Hero(site) {
       <div class="hero-text">
         <div class="identity" data-reveal>${site.profile.avatar ? `<img class="avatar" src="${link(site.profile.avatar)}" alt="${escape(site.profile.name)}" width="56" height="56" fetchpriority="high">` : `<span class="avatar initials-avatar" aria-hidden="true">${escape(site.profile.initials)}</span>`}<span class="status-pill mono">${escape(site.profile.availability)}</span></div>
         <h1 id="hero-title" data-reveal style="--delay:80ms">${escape(site.profile.name)}</h1>
-        <p class="hero-intro" data-reveal style="--delay:160ms">${escape(site.profile.intro)}</p>
+        ${site.profile.intro.split(/\n\s*\n/).map(paragraph => `<p class="hero-intro" data-reveal style="--delay:160ms">${escape(paragraph)}</p>`).join('\n        ')}
       </div>
       ${ContactPanel(site)}
     </div></div>

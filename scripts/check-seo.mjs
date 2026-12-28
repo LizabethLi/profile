@@ -81,7 +81,7 @@ export async function checkSeo(root, localized) {
           assert.deepEqual(author.sameAs, site.socials.map(social => social.href));
           assert.deepEqual(entity.hasPart.map(item => item.name), site.systems.items.map(item => item.title));
           // Text export must retain every visible public sentence, including caveats and roles.
-          const exported = unescape(renderMarkdown(markdown, { locale: site.locale }).html.replace(/<[^>]+>/g, ''));
+          const exported = unescape(renderMarkdown(markdown, { locale: site.locale }).html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ');
           const visibleValues = [site.profile.intro, site.resume.summary, site.resume.engagement,
             ...site.resume.work.flatMap(item => [item.role, item.company, item.period, item.summary, ...item.highlights]),
             ...site.resume.education.flatMap(item => [item.degree, item.institution, item.period, item.summary]),
@@ -89,7 +89,7 @@ export async function checkSeo(root, localized) {
             ...site.systems.items.flatMap(item => [item.title, item.summary, ...(item.role ? [item.role] : []), ...(item.status ? [item.status] : []),
               ...item.approach.flatMap(point => [point.title, point.text]), ...item.caseNotes.flatMap(note => [note.heading, ...note.paragraphs])]),
             ...site.projects.items.flatMap(item => [item.name, item.summary, item.detail])];
-          for (const value of visibleValues) assert(exported.includes(value), `Profile Markdown retains: ${value}`);
+          for (const value of visibleValues) assert(exported.includes(value.replace(/\s+/g, ' ')), `Profile Markdown retains: ${value}`);
           for (const item of entity.hasPart) {
             const id = new URL(item.url).hash.slice(1);
             assert(html.includes(`id="${id}"`), 'Project citations use existing HTML anchors');

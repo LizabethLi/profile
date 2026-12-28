@@ -3,17 +3,17 @@
   "created_at": "2026-12-07T03:51:41.832Z",
   "records": {
     "en:profile:lizabeth-li": {
-      "hash": "248462331d5e6319bd524bb683b664778d35f38c33a76cf2163dc412a46e9227",
+      "hash": "884b00b0444628ff4a6ceb8942078df5000ebb1587e5d4bf5664cb53a3ad99e8",
       "fields": {
         "id": "9808996f60a9023982daab56da4c4d5ee5b0c037dceaa8b62904663e455e9e4e",
         "type": "2021b7c372990f797e86cb0f85931f66372edc040135039b0a741c1827b3475c",
         "title": "6b622533c8e179c1775b895199df732e55040e6864730ed26c7d63babfc7d41f",
         "headline": "db4c29141825e83975c521a2e8340c9f0052d2843968b6abba51e85885591f5d",
-        "summary": "68cbf16d41ef7aef5807b3c478222c1391d60475492c3e4d612459b92c40ade4",
+        "summary": "2db8385c8ef9465355516a217effa8b87e7c44acf75fab0e2f19ecb904c9de74",
         "location": "9fbe94f26e69ccbe2ad229545dbf575abf3f5e25a9d0ddaf18b682d8f54dbeb1",
         "url": "87a01cd82de02cff96f1cf48f3043fc66e4011a24fcb1ee1f48920bcb2a1ace4",
         "markdown_url": "6fba616e9f32d57194ef0ed1fa2ce6a23d64902dd4fcb7b716e28b7a708dc65d",
-        "career_summary": "67514b4ad03b76fedf16630b44373f950ea13d25b5c0430798af801c3bcf23cc",
+        "career_summary": "189fa789913ad45176c16e07295533fa2aec7b70295993daf0b9ce7ac82f941e",
         "experience": "bc00e96f701b146261679d252f390d87cce021e4cae48dcc3d5c7ee1b931a502",
         "education": "0dae5d10f27e399974929b5f083367a92689e3e2e8781ad882f1da79bcfc3eec",
         "skills": "cd4ed8f7ac27ca0b8635513e69b140e4bc04313173585d9be89dd144ecb49f63",
@@ -21,13 +21,14 @@
         "interests": "0d70c7c40b3fa5617c33054cd5f5dd48f1c43792c14c5057b92baa93ea9be066",
         "contact": "0eec2cfc462791ceb730cb61d5962e9c511ae8522747f7d7ca0dd600d7466088"
       },
-      "revision": 2,
+      "revision": 3,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-09T11:49:11.566Z",
+      "observed_at": "2026-12-28T10:18:15.499Z",
       "change_type": "updated",
       "changed_fields": [
-        "interests"
+        "career_summary",
+        "summary"
       ]
     },
     "en:work:enterprise-copilot": {
