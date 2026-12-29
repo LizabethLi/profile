@@ -561,31 +561,33 @@
       "changed_fields": []
     },
     "zh:profile:lizabeth-li": {
-      "hash": "998270534bdabd1de4463d585e40cd415b84349312af288f3676334862364db0",
+      "hash": "6f15304116fb88f88be40222d07fd1cc3db786f4488faf7b5969ce1c2e755345",
       "fields": {
         "id": "8ea7218636b5611fb4a7d26b62c4fa86ae30e8182eed8e88a9ab6f43d8ad812a",
         "type": "2021b7c372990f797e86cb0f85931f66372edc040135039b0a741c1827b3475c",
         "title": "6b622533c8e179c1775b895199df732e55040e6864730ed26c7d63babfc7d41f",
         "headline": "2db6129378543e9db08652da1b38e9e3fd765dffba38a477eba664fa869a05e1",
-        "summary": "4976ab9af9b1a998e90ee5419b939332b9c6d81087c2a8ba332912a237c217b8",
+        "summary": "5f463a449dc4711fd1df20ca3c0675a7018b661c72af6351e135223bb5c8ff96",
         "location": "5952f42620b52e325190f6f818c26107ece8e830fb88a4067966baf5f61069e4",
         "url": "fd4cd188c5a5e84ded96235da57c4de9b7f67f45c211940f18d618e69cc6ce72",
         "markdown_url": "e167080e769fc6c69a1e2b0b4b3da125cf96be0d334ff3d40588321ffeab7cd1",
-        "career_summary": "63ccabf1e73d6dda52240a82b7a044fda5789f7d1f4d0de5a87f6f190d744d73",
-        "experience": "caf5b5033511887efcfa5c7ce997adcbe69ed44660a8d94e659ea3f2f9359a54",
+        "career_summary": "d5454613fb750d88fb3e36ef7923c1587559410e59cc2636901e7690a5060388",
+        "experience": "d6e5781063d42ff1181cfea79611727096cb33203c7685bd7992f1f30ec173fa",
         "education": "dee0e8dde4f2945894c80f29f75cf3a4eecb41f47d8691f2f367f76d08184e46",
         "skills": "cc63ceff67801dc3909eb9bac4316ca914b9a7f881ec54bd0ad879c2cb04dd11",
         "community": "fda2b38deb518651f1dfd51849a063d365ffdbdcdb97191e37be73c4b833e3ca",
         "interests": "d5932ab0f3a87ed4b4f50e63cf6fa59f76b3b3c72a1452f8dfcd3fc182509730",
         "contact": "157de52a8dd49c31636507c0baa09fc13c20eb89cff92d7d9122a46c33ca7a2b"
       },
-      "revision": 3,
+      "revision": 4,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-28T10:34:06.016Z",
+      "observed_at": "2026-12-29T03:48:35.250Z",
       "change_type": "updated",
       "changed_fields": [
-        "experience"
+        "career_summary",
+        "experience",
+        "summary"
       ]
     },
     "zh:work:enterprise-copilot": {

@@ -139,6 +139,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .resume-highlights{margin:6px 0 10px;padding-left:20px;font-size:16px;line-height:1.65;color:var(--muted)}
 .resume-highlights li+li{margin-top:10px}
 .resume-highlights li::marker{color:var(--accent)}
+.resume-highlights strong{font-weight:600;color:var(--text)}
 .experience-details .tag{font-size:14px}
 .education-institution{color:var(--accent);font-size:16px;font-weight:500}
 .resume-additional{display:grid;gap:16px;width:100%}

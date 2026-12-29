@@ -51,6 +51,7 @@ export const site = {
         period: 'Nov 2023 — Present', location: 'Shanghai, China',
         role: 'Data Science Manager (Technical Owner, Enterprise AI Products)', company: 'MSD China',
         team: 'Advanced Analytics · Top-10 Global Pharmaceutical Company',
+        highlightLabels: ['Business Analysis Copilot', 'Social Listening & Marketing Intelligence Platform'],
         summary: 'Lead the end-to-end delivery and maintenance of two 0-to-1 enterprise AI products, owning the product roadmap, LLM/ML architecture, evaluation strategy, and release quality, building retrieval and orchestration components, backend services, and user-facing applications and managing CI/CD, logging, monitoring, production releases, and rollback.',
         highlights: [
           'Business Analysis Copilot: Design and build an ontology-driven assistant for sales performance analysis and business diagnostics. Connect business entities and metrics with reusable analytical logic and callable tools, enforce role- and scope-based permissions, and combine deterministic calculations with evidence-checked LLM narratives.',
