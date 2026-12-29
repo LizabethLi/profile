@@ -31,7 +31,7 @@
       ]
     },
     "en:work:enterprise-copilot": {
-      "hash": "2bc5f7339a70a92fe6d538b848cc2d4f381cc916cddf900de8cef1cf0149c4cc",
+      "hash": "e5c5793756b624c39c2696431f22dc1b8d0c24599bad662d9c8cbdaedf8bd185",
       "fields": {
         "id": "fed31ba8e9829da8a63483601779c60c41b0bba4f70a64e4e68445977cc76378",
         "type": "dd3e8955d3a5ffeb7a7d3db22f06e294f71f57f1b717e9ae0ac76566e1a317da",
@@ -44,64 +44,77 @@
         "url": "4714fac39ba71639c0aaf55c4c0a683f0b671419561ffa9d26e8df02161f58e4",
         "markdown_url": "6fba616e9f32d57194ef0ed1fa2ce6a23d64902dd4fcb7b716e28b7a708dc65d",
         "metrics": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "architecture": "c8ac303bbd353ba6cae6089ca9e0a43b6cecb1c807615c6c862f53194ad5c9d9",
-        "case_notes": "5a1d8a6fbd712e1e1341d2bbda76bcc22b33412697836ed3f2c754bcb7ee947a"
+        "architecture": "d64ba5d6d51c2a065d6abd65d1a5c2e11d98c4d8a614b94d73234f4b99824bad",
+        "case_notes": "041cd95066419eaeaab9744f98fdb57cb7350c68c432a3823b229b7210a06052"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-29T07:06:45.657Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "architecture",
+        "case_notes"
+      ]
     },
     "en:work:social-listening": {
-      "hash": "f265e0ce907fd2073a03fdc29cdc42590740a595c6a646c7baa8bd45c8f1f548",
+      "hash": "66caaaf65f0244eb5268792a61c2f98e1e4c5713a4d386c5e56c2395550ce9a8",
       "fields": {
         "id": "6b68a85fd6f1594c1f12858694042d5ec5cbe64313cec221321aa14d95a845e6",
         "type": "dd3e8955d3a5ffeb7a7d3db22f06e294f71f57f1b717e9ae0ac76566e1a317da",
         "title": "66309da9bd5baa64731a7bd124f7cc03786717539a13bada38a516bbab0e3689",
         "context": "dee5b67fefe4111d638703aa0199bf425f56b6e322b6bcad78a1d6a36274e811",
         "summary": "05e47cc57ba22f7a5d6f772b546d7ceff24e5be64923bebfb7956c46c3a856c1",
-        "role": "b16532a8abad74c62206942f787681dc835146dc621273675314fe6a1c543f9f",
+        "role": "ecfc4ced4b9afe0853e5b996153681babe8805b83cb26e6ab11fd0a9922cefc2",
         "tags": "b91f4d6bcb896fff641f3eaa011772a58afd2555774d1c5e1e303327abb95a1f",
         "url": "287b7efc56fb382eb9cfc71e49d1b367fc4812028496280f7fa0081992ec6cb8",
         "markdown_url": "6fba616e9f32d57194ef0ed1fa2ce6a23d64902dd4fcb7b716e28b7a708dc65d",
-        "metrics": "4f53c8421e117536f996a63a64831d8747e49cc8a4301554c3a92383c9882bf6",
+        "metrics": "2e3f6aa135afa54f7c9c369b76a4ea88b7efb33eb73fcb90ef3d254115072699",
         "architecture": "61bb724d7ffc066de66d47526b0f30d82373abcc346f864fda8b3c1ac2a1c279",
-        "case_notes": "f6c88413a2e6f5284acaeee87b8e104f510edafaf8726c685d465d74951e9760"
+        "case_notes": "35522b602bfea2615cc8726793c84a7e66a526a14cf507f2bc9f22e4da67a857"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-29T07:06:45.657Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "case_notes",
+        "metrics",
+        "role"
+      ]
     },
     "en:work:clinical-protocol": {
-      "hash": "163d66329eb0bd8d0c9027b275dc56345b43ca63a9e0c3722d67e7ff078d7a52",
+      "hash": "6280b5b2c2eadc26579c66de4be130fdc87e5fa6402ac37352851c6b9e2b076b",
       "fields": {
         "id": "eb8412407a3cb1a6f16a3dc430602b5b595dfc6e03fd747ec9a42674e4dc34c5",
         "type": "dd3e8955d3a5ffeb7a7d3db22f06e294f71f57f1b717e9ae0ac76566e1a317da",
         "title": "cd8427eae5e088a2dab423b3ae3758cfe12fce1ec3af5a5ddc956468b4eadebb",
         "context": "85ba4c72e2f66f0cafaae7a6038a7a5f81ab327938300aa0c13caf3a8025f6b8",
-        "summary": "c6090f1cdac230c6624498558b1c90cfff37682846a2129819cdb59445c58757",
-        "role": "725506d5dbe87774981b0e98271d2c1319507d042d125da18f21ede3df2cd7bd",
+        "summary": "b43502f60cbfbd9d039950c02578eca5cbb70c5281de7fd800dda91e73fc51bf",
+        "role": "153006ee9968e0ba7ce3784f2dde8a6ed5e80c16e95c41bb05dfa6c89c79bc2b",
         "tags": "c42b70bab018aaf90e6dc1ac7c6b927f09378ea3125e6fda7959121c830f3ac3",
         "url": "3f3d8f99b78037528e980e4424aca9ce7fe93370471653775c7a1a8a96f374f5",
         "markdown_url": "6fba616e9f32d57194ef0ed1fa2ce6a23d64902dd4fcb7b716e28b7a708dc65d",
-        "metrics": "098a831bccd304c138c4b7c597e75eda8107591eed79dfc2689cb8ec42927ea0",
-        "architecture": "bcce8703afb2f4e81fab7ef171a1f8a78835542101b6079e6bb983e72b87c989",
-        "case_notes": "053b4bb50d95e8c73e4dbb2c638bfdae664719759f0060fd6c5586318a4b63d0"
+        "metrics": "6e2bd9c4c4397460a79885feda2ce87b15c665cf4ce04c1638939d53e1707666",
+        "architecture": "bd7ddd24e47533d043221e6e515242e5d7a01a8734150550758082939e7d7f3e",
+        "case_notes": "46015372594f1617d49313e8903ddc8b036e3c1e70da551a5867f3556eeeb8a5"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-29T07:06:45.657Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "architecture",
+        "case_notes",
+        "metrics",
+        "role",
+        "summary"
+      ]
     },
     "en:work:payment-graph": {
-      "hash": "60ce2ec824798cae55786d1b0e2cad4cff231193e6e142c1a57d942a16327e63",
+      "hash": "f9fc7c8a51ac9885efeabf7a9b528d6df1c4c07be590df49acb8db4989b4f3e6",
       "fields": {
         "id": "5a54a7a49aaef2d943de5c97b8de9818650ab5d5844a17778aaf4cfb52f37aff",
         "type": "dd3e8955d3a5ffeb7a7d3db22f06e294f71f57f1b717e9ae0ac76566e1a317da",
@@ -113,15 +126,18 @@
         "url": "4a18c204acd6401747daf0c8d548ce5a58e58d5ac693cea891192299a0190f07",
         "markdown_url": "6fba616e9f32d57194ef0ed1fa2ce6a23d64902dd4fcb7b716e28b7a708dc65d",
         "metrics": "200b0e139ff2dd71ea9de517f1a0d5798f46250abf0d26f0af9b479c3b7b2b4c",
-        "architecture": "e9c4d88741ba9e65fc23487af365348fc9eeb20f070e9c01dc9ccf99b61ee81b",
-        "case_notes": "67919c15e749b57e3c8b025439a34b9bfda7256756dee25a4713c342e7a5b2d3"
+        "architecture": "bec80e7f565bc0cd130168abc156430c9a4836a5e894de90d93b820f210e4446",
+        "case_notes": "da32c0a9499d7d90c2cf344b4c0203e08157758fea62fe20ae2de8ee4506d715"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-29T07:06:45.657Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "architecture",
+        "case_notes"
+      ]
     },
     "en:open-source:publishing-toolkit": {
       "hash": "3eb8c1c36e12f717daec5574fd21322c4e000a77f4f584b5897a6ba7b87f40de",
@@ -589,7 +605,7 @@
       ]
     },
     "zh:work:enterprise-copilot": {
-      "hash": "b025a0dcc5af68909c9bfd3eccc7f0e5e772ff66c5f05c167d0d2f3756984c03",
+      "hash": "b998d1284321586933505b7cf3aa48ed996f20be7d39b05a4ac50b268384f20c",
       "fields": {
         "id": "62da0a3a66a7445768be910554140fb75a7886abaa4f29762d2abe93e8118fa9",
         "type": "dd3e8955d3a5ffeb7a7d3db22f06e294f71f57f1b717e9ae0ac76566e1a317da",
@@ -602,64 +618,77 @@
         "url": "800441057ccb68af45e27790cce1905f36e70a122d7594bf1f46578fd912a21b",
         "markdown_url": "e167080e769fc6c69a1e2b0b4b3da125cf96be0d334ff3d40588321ffeab7cd1",
         "metrics": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "architecture": "69d43fd372af3a1c27cdf2ed25194f9ffcac6ea180a39223fe266977d9b2e57c",
-        "case_notes": "6d102bbe644913414fc6a48eda383f3da300e3c7f5a28eddd0904ded70377ff8"
+        "architecture": "40f53f66e31b36a89cf15eb9168a132c2f0a61d0e6492ec2a26a190490d88bfe",
+        "case_notes": "8527ff854d773f6628cd293118288a58a35f1faef2572e3561a4c799a22ac60c"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-29T07:06:45.657Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "architecture",
+        "case_notes"
+      ]
     },
     "zh:work:social-listening": {
-      "hash": "fd8b626330fd2f412f4151c936103d046df199a43ae9077e4c663711566589de",
+      "hash": "51481dcbc4eea9d64a051dc020d05974780979e402659a1be4e8586ed208001e",
       "fields": {
         "id": "8e98a5dae3b0e70a4e68c419279465e375951149b401a237d614380cdd716db5",
         "type": "dd3e8955d3a5ffeb7a7d3db22f06e294f71f57f1b717e9ae0ac76566e1a317da",
         "title": "2082996b08a13d1ddd91c3bd89eaf29160d31dd986d875ed4689beeb32499fa5",
         "context": "6ec30c25dcea28d8dc944844e5b9d785206e77b76cc209b82f0463480f641cbc",
         "summary": "7d440d8f6c09112ca03808e5febe34ebc685c127ee2be85fa7a3c29dda2f9828",
-        "role": "0b67fdc68af164ef0068edb93c70a7957454ba195ff8772910aa52e0ff1e72f1",
+        "role": "43a58dfc7b4b55dedcb087b892867a40410478ef7e3fa2318c6188cf772b3608",
         "tags": "f4527eba9adbf8476519c350feb9190143c0802f85fbfbe0f1827a91e7cc91e2",
         "url": "56e85cf535b0ea57fb1bbcc4e05b07b10f3c0681cc60fd66e698eb05862c3dfa",
         "markdown_url": "e167080e769fc6c69a1e2b0b4b3da125cf96be0d334ff3d40588321ffeab7cd1",
-        "metrics": "444658c6120f2ded7276199e3cf2d59f7cefb3f0269164824c6c9555bf376716",
+        "metrics": "33d33abee045245852879d49e2f261b443b26222cfd327bf970d9d735b64068f",
         "architecture": "3d9d1a678931a2d51027cdfdd7d0b343d66510c81538ad639bc120f1adffab5c",
-        "case_notes": "71a4259dd502296ef2e05b4c557c6d82de3a72eeabf8a5954c1e128842c41f82"
+        "case_notes": "5603a3d25d9a6e522c49ec5aaef842619c4d375d025b9c794571ed10ebc39d55"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-29T07:06:45.657Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "case_notes",
+        "metrics",
+        "role"
+      ]
     },
     "zh:work:clinical-protocol": {
-      "hash": "f68b490d15ff31e5ff3f868d8558104caa0b6ca754afbe00a387acebbfe8ce8a",
+      "hash": "12a5a5c46ca5899e717122e2cd1e8cee127e97fa417ab542c284c13cc0f6c71b",
       "fields": {
         "id": "e0c7d9bf89c2df048c54f5ae88a0e4528f1fe4548d1fcccb75ffb10fd4a1c3e2",
         "type": "dd3e8955d3a5ffeb7a7d3db22f06e294f71f57f1b717e9ae0ac76566e1a317da",
         "title": "7a2a044cd541db0d063dc1ccc1eac3bd1bd4870d483bef7775dd33268cf812e9",
         "context": "ddb217080bc2ac0890eb03d97130c7dc29c4f6b4322345669a198a229d60bb38",
-        "summary": "50551f9b30ff3f0bd1e92bd866b30a1eb9357687ff928850d368fb45cb0c6f46",
-        "role": "c1b198e92b671fb46a0c0b15d3adf8617197981587296d7ad5df0cd9635858a4",
+        "summary": "2c48e3e31e46cfb7e878cfe50f13fe1303ca6f02143a311ff5710aff3624d5ad",
+        "role": "0e4afbb014a8a0939a0bdfc42b09710709b216533df68388ca46db1bb46739ba",
         "tags": "9db9bdf5fac0281036e15c69fc635fc841111a6655325f02699790157eb43270",
         "url": "5c97262d92dd6856a91ea26cecb50533834435f338b69b0e541a78089ebf473d",
         "markdown_url": "e167080e769fc6c69a1e2b0b4b3da125cf96be0d334ff3d40588321ffeab7cd1",
-        "metrics": "d6032ee13c3d03e49395fc4142c00610eaba35075da9be99952c410bd6ce0741",
-        "architecture": "ab0b670acfd3dc7ff22a6d56112230e451527ff7ca8226aad5922f969075dba4",
-        "case_notes": "37ba6b76cf27c7dde81f49b331252eac45ff13dc7980003ff7d745a3492d9064"
+        "metrics": "51a1d5d91894d71e17c2c2f0b43f1bb5ad1112289771e561af50d05014d0a3b9",
+        "architecture": "b8c515b6954e1347aec80da91bcaf9b42a72313b9bff95ec992cb6ba31277e70",
+        "case_notes": "7f09dc75c818126a3327deb57dc9add34be1b5bbff17cc2cc8ae3544ac2cc03b"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-29T07:06:45.657Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "architecture",
+        "case_notes",
+        "metrics",
+        "role",
+        "summary"
+      ]
     },
     "zh:work:payment-graph": {
-      "hash": "d5d7e62e1001218ae17b00e12dc696a895e5c4e328ff1068296730a7cfa0fc0b",
+      "hash": "b893429e569ff2a456ed823649fb726d0c7d227d90e47fbbdae45ade6ce49579",
       "fields": {
         "id": "e9b2b7a245d2fa8048d26d4b81a6ad53f43064768f5b5b63f396e708d20bb449",
         "type": "dd3e8955d3a5ffeb7a7d3db22f06e294f71f57f1b717e9ae0ac76566e1a317da",
@@ -671,15 +700,18 @@
         "url": "540a7f375bc7ef663ea19e5c4e584592112173df1eac10e06a5da8d823f9c8e8",
         "markdown_url": "e167080e769fc6c69a1e2b0b4b3da125cf96be0d334ff3d40588321ffeab7cd1",
         "metrics": "389231250f8c3f3990b111cf654f00ed845582d9f1a0cbf30c64d6fa8eb4a6ca",
-        "architecture": "14e264c4dc333604f0ae0902837db91315859de6051fafe61de4b953260ec89b",
-        "case_notes": "4c63e4b7edf49af4ffd62b861ddbee6d06cec76a75eb9a200917a053f8673ae6"
+        "architecture": "c38a553e2ee4f37a11f26aec570855c9206d938d40a31a7b8d829102689b890d",
+        "case_notes": "71cb45baf41fce177b01de33515f18355f803a767f6b7a188f07e140355b0a2a"
       },
-      "revision": 1,
+      "revision": 2,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-07T03:51:41.832Z",
-      "change_type": "baseline",
-      "changed_fields": []
+      "observed_at": "2026-12-29T07:06:45.657Z",
+      "change_type": "updated",
+      "changed_fields": [
+        "architecture",
+        "case_notes"
+      ]
     },
     "zh:open-source:publishing-toolkit": {
       "hash": "ac6e3525b155421a8f1085ca1d8e842c0be62cba18879311d7fc483a96cf6866",
