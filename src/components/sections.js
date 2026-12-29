@@ -2,6 +2,11 @@ import { localePath, messages } from '../locales.js';
 import { escape, link, sectionHeading } from './shared.js';
 import { PostCard } from '../blog/cards.js';
 
+function experiencePoint(value, labels = []) {
+  const label = labels.find(label => value.startsWith(`${label}:`) || value.startsWith(`${label}：`));
+  return label ? `<strong>${escape(label)}</strong>${escape(value.slice(label.length))}` : escape(value);
+}
+
 export function Resume(site) {
   const data = site.resume;
   const t = messages(site.locale);
@@ -9,7 +14,7 @@ export function Resume(site) {
     ${sectionHeading(data, 'resume')}<p class="resume-summary">${escape(data.summary)}</p>
     <h3 class="resume-subheading" id="experience">${t.experience}</h3>
     <div class="experience-list">${data.work.map(item => `
-      <article class="experience-item" data-reveal><div class="experience-meta mono"><p>${escape(item.period)}</p><p class="muted">${escape(item.location)}</p></div><div class="experience-details"><h3>${escape(item.role)} <span class="at">@</span> <span class="company">${escape(item.company)}</span></h3><p class="resume-team">${escape(item.team)}</p><ul class="resume-highlights">${[item.summary, ...item.highlights].map(text => `<li>${escape(text)}</li>`).join('')}</ul><span class="tag accent-tag mono">${escape(item.stack.join(' · '))}</span></div></article>`).join('')}
+      <article class="experience-item" data-reveal><div class="experience-meta mono"><p>${escape(item.period)}</p><p class="muted">${escape(item.location)}</p></div><div class="experience-details"><h3>${escape(item.role)} <span class="at">@</span> <span class="company">${escape(item.company)}</span></h3><p class="resume-team">${escape(item.team)}</p><ul class="resume-highlights">${[item.summary, ...item.highlights].map(text => `<li>${experiencePoint(text, item.highlightLabels)}</li>`).join('')}</ul><span class="tag accent-tag mono">${escape(item.stack.join(' · '))}</span></div></article>`).join('')}
     </div>
     <h3 class="resume-subheading" id="education">${t.education}</h3>
     <div class="experience-list">${data.education.map(item => `

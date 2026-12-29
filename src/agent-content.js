@@ -5,7 +5,10 @@ import { lifeContent } from './life.js';
 
 const text = value => String(value).replace(/[\\`*_[\]<>]/g, '\\$&');
 const mdLink = (label, url) => `[${text(label)}](<${new URL(url).href}>)`;
-const bullets = values => values.map(value => `- ${text(value)}`).join('\n');
+const bullets = (values, labels = []) => values.map(value => {
+  const label = labels.find(label => value.startsWith(`${label}:`) || value.startsWith(`${label}：`));
+  return label ? `- **${text(label)}**${text(value.slice(label.length))}` : `- ${text(value)}`;
+}).join('\n');
 
 export function renderProfileMarkdown(site, posts) {
   const t = messages(site.locale);
@@ -22,7 +25,7 @@ export function renderProfileMarkdown(site, posts) {
   for (const item of site.resume.work) parts.push(
     `#### ${text(item.role)} — ${text(item.company)}`,
     `${text(item.period)} · ${text(item.location)}`,
-    text(item.team), bullets([item.summary, ...item.highlights]), text(item.stack.join(' · ')),
+    text(item.team), bullets([item.summary, ...item.highlights], item.highlightLabels), text(item.stack.join(' · ')),
   );
   parts.push(`### ${text(t.education)}`);
   for (const item of site.resume.education) parts.push(
