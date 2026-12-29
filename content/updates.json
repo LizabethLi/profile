@@ -3,7 +3,7 @@
   "created_at": "2026-12-07T03:51:41.832Z",
   "records": {
     "en:profile:lizabeth-li": {
-      "hash": "9aa89ec8cfb5ac67fc355832f8095ee46f261a4f80b7925a2318082bd1004251",
+      "hash": "595b29f5ec4a98db09bf16104b36d78f7ad21cb2d1cb6c3ccb1a5c319d1d256d",
       "fields": {
         "id": "9808996f60a9023982daab56da4c4d5ee5b0c037dceaa8b62904663e455e9e4e",
         "type": "2021b7c372990f797e86cb0f85931f66372edc040135039b0a741c1827b3475c",
@@ -13,7 +13,7 @@
         "location": "9fbe94f26e69ccbe2ad229545dbf575abf3f5e25a9d0ddaf18b682d8f54dbeb1",
         "url": "87a01cd82de02cff96f1cf48f3043fc66e4011a24fcb1ee1f48920bcb2a1ace4",
         "markdown_url": "6fba616e9f32d57194ef0ed1fa2ce6a23d64902dd4fcb7b716e28b7a708dc65d",
-        "career_summary": "160b260edc83f732eb8c845eab5b8265e64fabc4e266dac816bc9116a40fdcd4",
+        "career_summary": "f9296370570423b03f5535d31f9ea548faf56938d9bc053d4a7ec04a69275b7f",
         "experience": "8d99830ffe0591be41d27798fad6a3172549541d59b9e282c77dab3e998ab967",
         "education": "0dae5d10f27e399974929b5f083367a92689e3e2e8781ad882f1da79bcfc3eec",
         "skills": "cd4ed8f7ac27ca0b8635513e69b140e4bc04313173585d9be89dd144ecb49f63",
@@ -21,10 +21,10 @@
         "interests": "0d70c7c40b3fa5617c33054cd5f5dd48f1c43792c14c5057b92baa93ea9be066",
         "contact": "0eec2cfc462791ceb730cb61d5962e9c511ae8522747f7d7ca0dd600d7466088"
       },
-      "revision": 5,
+      "revision": 6,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-29T03:36:02.509Z",
+      "observed_at": "2026-12-29T06:46:52.589Z",
       "change_type": "updated",
       "changed_fields": [
         "career_summary"
@@ -561,7 +561,7 @@
       "changed_fields": []
     },
     "zh:profile:lizabeth-li": {
-      "hash": "6f15304116fb88f88be40222d07fd1cc3db786f4488faf7b5969ce1c2e755345",
+      "hash": "d7cd286423d76913a220c5ef90a65a6bdd4300d84f8d14494b2830395fa4ab29",
       "fields": {
         "id": "8ea7218636b5611fb4a7d26b62c4fa86ae30e8182eed8e88a9ab6f43d8ad812a",
         "type": "2021b7c372990f797e86cb0f85931f66372edc040135039b0a741c1827b3475c",
@@ -571,7 +571,7 @@
         "location": "5952f42620b52e325190f6f818c26107ece8e830fb88a4067966baf5f61069e4",
         "url": "fd4cd188c5a5e84ded96235da57c4de9b7f67f45c211940f18d618e69cc6ce72",
         "markdown_url": "e167080e769fc6c69a1e2b0b4b3da125cf96be0d334ff3d40588321ffeab7cd1",
-        "career_summary": "d5454613fb750d88fb3e36ef7923c1587559410e59cc2636901e7690a5060388",
+        "career_summary": "014c3f90694a0c8f9024da9b0aaa9285269c858f92496f403158dbe329579cdd",
         "experience": "d6e5781063d42ff1181cfea79611727096cb33203c7685bd7992f1f30ec173fa",
         "education": "dee0e8dde4f2945894c80f29f75cf3a4eecb41f47d8691f2f367f76d08184e46",
         "skills": "cc63ceff67801dc3909eb9bac4316ca914b9a7f881ec54bd0ad879c2cb04dd11",
@@ -579,15 +579,13 @@
         "interests": "d5932ab0f3a87ed4b4f50e63cf6fa59f76b3b3c72a1452f8dfcd3fc182509730",
         "contact": "157de52a8dd49c31636507c0baa09fc13c20eb89cff92d7d9122a46c33ca7a2b"
       },
-      "revision": 4,
+      "revision": 5,
       "active": true,
       "first_seen_at": "2026-12-07T03:51:41.832Z",
-      "observed_at": "2026-12-29T03:48:35.250Z",
+      "observed_at": "2026-12-29T06:46:52.589Z",
       "change_type": "updated",
       "changed_fields": [
-        "career_summary",
-        "experience",
-        "summary"
+        "career_summary"
       ]
     },
     "zh:work:enterprise-copilot": {
