@@ -22,7 +22,7 @@ export function renderProfileMarkdown(site, posts) {
   for (const item of site.resume.work) parts.push(
     `#### ${text(item.role)} — ${text(item.company)}`,
     `${text(item.period)} · ${text(item.location)}`,
-    text(item.team), text(item.summary), bullets(item.highlights), text(item.stack.join(' · ')),
+    text(item.team), bullets([item.summary, ...item.highlights]), text(item.stack.join(' · ')),
   );
   parts.push(`### ${text(t.education)}`);
   for (const item of site.resume.education) parts.push(

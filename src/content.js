@@ -45,7 +45,7 @@ export const site = {
   resume: {
     label: '// RESUME',
     title: 'AI Engineering & Technical Leadership',
-    summary: 'I lead the design and delivery of enterprise LLM applications and agent systems, with hands-on responsibility for architecture, core development, evaluation, and production operations. My work builds on nearly a decade of AI/ML experience across industry settings. Earlier at Tencent’s WeChat Pay, I developed and deployed large-scale production ML systems for payment risk, including graph-based risk intelligence.',
+    summary: 'I lead the design and delivery of enterprise LLM applications and agent systems, with hands-on responsibility for architecture, core development, evaluation, and production operations. My work builds on nearly a decade of AI/ML experience across industry settings. Earlier at Tencent’s WeChat Pay, a platform serving more than a billion users, I developed and deployed large-scale production ML systems for payment risk, including graph-based risk intelligence.',
     work: [
       {
         period: 'Nov 2023 — Present', location: 'Shanghai, China',
